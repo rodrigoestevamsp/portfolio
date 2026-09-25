@@ -10,6 +10,7 @@ interface MediaRendererProps {
   alt: string
   sizes?: string
   priority?: boolean
+  quality?: number
   className?: string
 }
 
@@ -27,6 +28,7 @@ export default function MediaRenderer({
   alt,
   sizes,
   priority,
+  quality,
   className,
 }: MediaRendererProps) {
   if (mediaType === 'gif' && mediaUrl) {
@@ -64,6 +66,7 @@ export default function MediaRenderer({
       style={{ objectFit: 'cover', objectPosition: 'center' }}
       sizes={sizes}
       priority={priority}
+      quality={quality}
       className={className}
     />
   )

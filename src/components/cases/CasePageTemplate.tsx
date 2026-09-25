@@ -46,6 +46,7 @@ export default function CasePageTemplate({ project, nextProject }: CasePageTempl
           alt={project.title}
           sizes="100vw"
           priority
+          quality={95}
         />
         <div ref={sentinelRef} className={styles.heroSentinel} />
       </div>
