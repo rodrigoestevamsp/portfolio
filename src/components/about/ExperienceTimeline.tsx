@@ -21,8 +21,8 @@ const experience: ExperienceEntry[] = [
   },
   {
     company: 'Quanto - Fintech',
-    role: 'senior design lead',
-    description: 'defined visual languages from scratch and shipped end-to-end digital products across web and mobile.',
+    role: 'design lead',
+    description: 'Led the squad of data and b2b developing new products on the open finance structure in Brazil.',
     years: '2021 — 2022',
   },
   {
