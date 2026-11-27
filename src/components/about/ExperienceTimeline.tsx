@@ -8,8 +8,16 @@ import styles from './ExperienceTimeline.module.css'
 interface ExperienceEntry {
   company: string
   role: string
-  description: string
+  description: React.ReactNode
   years: string
+}
+
+function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+      {children}
+    </a>
+  )
 }
 
 const experience: ExperienceEntry[] = [
@@ -22,31 +30,38 @@ const experience: ExperienceEntry[] = [
   {
     company: 'Quanto - Fintech',
     role: 'design lead',
-    description: 'Led the squad of data and b2b developing new products on the open finance structure in Brazil.',
+    description: 'Led the data and B2B squad, developing new products on Brazil\'s open finance infrastructure.',
     years: '2021 — 2022',
   },
   {
     company: 'Eduk',
-    role: 'ux & brand designer',
-    description: 'worked at the intersection of brand strategy and product design for clients across europe and brazil.',
+    role: 'senior design lead',
+    description: 'Led the app & digital commerce platform.',
     years: '2019 — 2021',
   },
   {
     company: 'Geekie',
-    role: 'designer',
-    description: 'built and launched digital experiences for growth-stage companies in retail and e-commerce.',
+    role: 'Partner - Design Lead',
+    description: 'Launched and led the design team behind Geekie One, the most successful educational product in Brazil\'s private sector.',
     years: '2016 — 2019',
   },
   {
     company: 'Ginga',
-    role: 'junior designer',
-    description: 'started my career in graphic design, developing brand identities and communication systems.',
+    role: 'Partner - Design Lead',
+    description: 'Led the design team behind our main products, and the outsourced designers working with clients such as Walmart and Porto Seguro.',
     years: '2012 — 2015',
   },
   {
     company: 'Globo.com',
-    role: 'UI Junior Designer',
-    description: 'started my career in graphic design, developing brand identities and communication systems.',
+    role: 'UI/UX Designer',
+    description: (
+      <>
+        Worked on products and helped them scale:{' '}
+        <ExtLink href="https://g1.globo.com">G1</ExtLink>,{' '}
+        <ExtLink href="https://ge.globo.com">GloboEsporte.com</ExtLink> and{' '}
+        <ExtLink href="https://cartola.globo.com">CartolaFC</ExtLink>.
+      </>
+    ),
     years: '2006 — 2011',
   },
 ]

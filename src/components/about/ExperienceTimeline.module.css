@@ -69,6 +69,18 @@
   text-transform: lowercase;
 }
 
+.link {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-text-muted);
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.link:hover {
+  text-decoration-color: var(--color-text);
+}
+
 /* ── Right: years ─────────────────────────────────────────── */
 .years {
   font-size: clamp(18px, 2vw, 30px);
