@@ -111,11 +111,11 @@
   left: 0;
   right: 0;
   z-index: 2;
-  padding: 48px 32px 40px;
-  font-size: clamp(22px, 2.8vw, 44px);
-  font-weight: var(--font-weight-bld);
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  padding: 40px 32px 24px;
+  font-size: 14px; /* photo caption */
+  font-weight: var(--font-weight-med);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   color: var(--color-text);
   text-transform: lowercase;
   background: linear-gradient(to top, rgba(20, 20, 20, 0.88) 60%, transparent 100%);
@@ -142,8 +142,8 @@
   }
 
   .statement {
-    font-size: clamp(18px, 5vw, 28px);
-    padding: 32px 20px 28px;
+    font-size: 14px;
+    padding: 32px 20px 20px;
   }
 
   .nameBlock {
