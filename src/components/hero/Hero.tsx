@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import {
   motion,
   useInView,
@@ -13,16 +13,25 @@ import {
 import Image from 'next/image'
 import styles from './Hero.module.css'
 import { EASE_OUT } from '@/lib/constants'
+import LiquidName from './LiquidName'
 
 const SPRING = { stiffness: 180, damping: 22, mass: 0.4 }
 
 interface HeroProps {
-  /** cursor-follow image + muted color on hover (portfolio home). Off on the splash. */
-  hoverEffect?: boolean
+  /**
+   * 'image'  — cursor-follow photo + muted color (portfolio home)
+   * 'liquid' — the letters ripple like liquid around the cursor (splash)
+   */
+  hover?: 'image' | 'liquid'
 }
 
-export default function Hero({ hoverEffect = true }: HeroProps) {
+export default function Hero({ hover = 'image' }: HeroProps) {
+  const hoverEffect = hover === 'image'
   const ref = useRef<HTMLDivElement>(null)
+  const nameRef = useRef<HTMLDivElement>(null)
+  const [entered, setEntered] = useState(false)
+  const [liquidReady, setLiquidReady] = useState(false)
+  const onLiquidReady = useCallback((ready: boolean) => setLiquidReady(ready), [])
   const isInView = useInView(ref, { once: true, margin: '0px' })
   const prefersReducedMotion = useReducedMotion()
   const [hovered, setHovered] = useState(false)
@@ -47,7 +56,8 @@ export default function Hero({ hoverEffect = true }: HeroProps) {
 
       {/* ── Name with clip reveal ── */}
       <div
-        className={`${styles.nameWrapper} ${hoverEffect ? styles.hoverable : ''}`}
+        ref={nameRef}
+        className={`${styles.nameWrapper} ${hoverEffect ? styles.hoverable : ''} ${liquidReady ? styles.liquidActive : ''}`}
         onMouseEnter={hoverEffect ? () => setHovered(true) : undefined}
         onMouseLeave={hoverEffect ? () => setHovered(false) : undefined}
         onMouseMove={hoverEffect ? onMouseMove : undefined}
@@ -56,14 +66,21 @@ export default function Hero({ hoverEffect = true }: HeroProps) {
           <span key={word} className={styles.clipMask}>
             <motion.span
               className={styles.nameWord}
+              data-liquid-word
               initial={prefersReducedMotion ? false : { y: 300 }}
               animate={isInView ? { y: 0 } : { y: 300 }}
               transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.2 + i * 0.12 }}
+              // the hidden-state animation (y: 300) also "completes"; only y: 0 counts as entered
+              onAnimationComplete={i === 1 ? (def: { y?: number }) => { if (def.y === 0) setEntered(true) } : undefined}
             >
               {word}
             </motion.span>
           </span>
         ))}
+
+        {hover === 'liquid' && (
+          <LiquidName targetRef={nameRef} active={entered || !!prefersReducedMotion} onReady={onLiquidReady} />
+        )}
 
         {/* ── Cursor-follow image ── */}
         {hoverEffect && (

@@ -77,6 +77,21 @@
   color: var(--color-text-muted);
 }
 
+/* ─── Liquid hover (splash) ─────────────────────────────── */
+.liquidCanvas {
+  position: absolute;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* canvas draws the letters; the DOM text stays for layout and a11y */
+.liquidActive .nameWord {
+  color: transparent;
+  transition: none;
+}
+
 /* ─── Cursor-follow image ────────────────────────────────── */
 .cursorImage {
   position: absolute;

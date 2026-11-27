@@ -10,7 +10,7 @@ import Hero from '@/components/hero/Hero'
 export default function SplashPage() {
   return (
     <>
-    <Hero hoverEffect={false} />
+    <Hero hover="liquid" />
     {/* hero already clears the nav, so no top padding here */}
     <div className={styles.page} style={{ paddingTop: 0 }}>
 
