@@ -70,7 +70,7 @@ export default function SplashPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 }}
           >
-            i turn design into growth — and i&apos;ve been doing it for 20+ years.
+            Rodrigo Estevam circa 2024 - Iceland
           </motion.p>
         </div>
 
