@@ -13,9 +13,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: var(--container-nav);
-  margin: 0 auto;
-  padding: 12px 28px;
+  /* full width, same side margin as the page content */
+  padding: 12px clamp(24px, 5vw, 80px);
   height: 64px;
 }
 
@@ -167,7 +166,7 @@
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 809px) {
   .nav {
-    padding: 12px 16px;
+    padding: 12px clamp(24px, 5vw, 80px);
   }
 
   .desktopLinks {
