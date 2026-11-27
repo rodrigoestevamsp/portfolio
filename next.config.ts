@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
     deviceSizes: [390, 810, 1200, 1660, 2560, 3200],
     qualities: [75, 95],
   },
+  // Splash: hide the unfinished portfolio. Temporary (307) so browsers don't cache it.
+  async redirects() {
+    return ['/work', '/work/:path*', '/about', '/contact'].map((source) => ({
+      source,
+      destination: '/',
+      permanent: false,
+    }))
+  },
 }
 
 export default nextConfig
