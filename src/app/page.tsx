@@ -63,7 +63,8 @@ export default function SplashPage() {
               alt="Rodrigo Estevam"
               fill
               style={{ objectFit: 'cover', objectPosition: 'center top' }}
-              sizes="52vw"
+              sizes="(max-width: 809px) 100vw, 52vw"
+              quality={95}
               priority
             />
           </div>
