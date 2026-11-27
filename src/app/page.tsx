@@ -22,9 +22,9 @@ export default function SplashPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.1 }}
             >
-              i&apos;m a product design manager with over 20 years of experience turning strategy
-              into digital products that people actually use. i&apos;ve led design teams at companies
-              across brazil and europe, working at the intersection of brand, product, and growth.
+              I&apos;m a Product Design Manager with 20+ years of experience turning strategy
+              into digital products that people and businesses actually use. I&apos;ve led teams
+              across Brazil and Europe, where brand, product and growth meet.
             </motion.p>
 
             <motion.p
@@ -33,21 +33,9 @@ export default function SplashPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 }}
             >
-              i believe good design is about clarity — knowing what matters, what to cut,
-              and how to make complex systems feel effortless. i&apos;ve built and scaled
-              design practices, defined visual languages from scratch, and shipped products
-              used by millions.
-            </motion.p>
-
-            <motion.p
-              className={styles.bioPara}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.3 }}
-            >
-              i hold a degree in graphic design and have spent years leading cross-functional
-              teams — bridging the gap between business goals, user needs, and the craft of
-              making things look and feel right.
+              For me, good design comes down to clarity: knowing what matters, cutting the rest,
+              and making complex systems feel effortless. I&apos;ve built design practices and
+              visual languages from scratch, and shipped products used by millions.
             </motion.p>
           </div>
 
