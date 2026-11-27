@@ -49,9 +49,9 @@ export default function SplashPage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.5 }}
           >
-            <a href="mailto:hello@rodrigoestevam.com" className={styles.socialLink}>e-mail me</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>linkedin</a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>instagram</a>
+            <a href="mailto:rodrigogavea@gmail.com" className={styles.socialLink}>e-mail me</a>
+            <a href="https://www.linkedin.com/in/rodrigoestevam/" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>linkedin</a>
+            <a href="https://www.instagram.com/rodrigoestevamm" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>instagram</a>
           </motion.div>
         </div>
 
