@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;700;800&display=swap');
 
 /* ─── Design Tokens ─────────────────────────────────────── */
 :root {
@@ -14,8 +13,9 @@
   --color-white:        #ffffff;
 
   /* Typography */
-  --font-family: 'Funnel Sans', sans-serif;
-  --font-family-name: var(--font-inter), sans-serif; /* hero name: Inter Display via optical sizing (next/font in layout) */
+  /* Inter (next/font in layout); its opsz axis switches to the Inter Display cut at large sizes */
+  --font-family: var(--font-inter), sans-serif;
+  --font-family-name: var(--font-family);
   --font-weight-reg: 400;
   --font-weight-med: 500;
   --font-weight-bld: 700;
