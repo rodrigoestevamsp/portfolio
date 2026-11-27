@@ -16,7 +16,12 @@ import { EASE_OUT } from '@/lib/constants'
 
 const SPRING = { stiffness: 180, damping: 22, mass: 0.4 }
 
-export default function Hero() {
+interface HeroProps {
+  /** cursor-follow image + muted color on hover (portfolio home). Off on the splash. */
+  hoverEffect?: boolean
+}
+
+export default function Hero({ hoverEffect = true }: HeroProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '0px' })
   const prefersReducedMotion = useReducedMotion()
@@ -42,10 +47,10 @@ export default function Hero() {
 
       {/* ── Name with clip reveal ── */}
       <div
-        className={styles.nameWrapper}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onMouseMove={onMouseMove}
+        className={`${styles.nameWrapper} ${hoverEffect ? styles.hoverable : ''}`}
+        onMouseEnter={hoverEffect ? () => setHovered(true) : undefined}
+        onMouseLeave={hoverEffect ? () => setHovered(false) : undefined}
+        onMouseMove={hoverEffect ? onMouseMove : undefined}
       >
         {['rodrigo', 'estevam'].map((word, i) => (
           <span key={word} className={styles.clipMask}>
@@ -61,6 +66,7 @@ export default function Hero() {
         ))}
 
         {/* ── Cursor-follow image ── */}
+        {hoverEffect && (
         <motion.div
           className={styles.cursorImage}
           style={{ x, y, skewX, skewY }}
@@ -76,6 +82,7 @@ export default function Hero() {
             sizes="320px"
           />
         </motion.div>
+        )}
       </div>
 
     </section>

@@ -5,10 +5,14 @@ import { motion } from 'framer-motion'
 import styles from './about/about.module.css'
 import { EASE_OUT } from '@/lib/constants'
 import ExperienceTimeline from '@/components/about/ExperienceTimeline'
+import Hero from '@/components/hero/Hero'
 
 export default function SplashPage() {
   return (
-    <div className={styles.page}>
+    <>
+    <Hero hoverEffect={false} />
+    {/* hero already clears the nav, so no top padding here */}
+    <div className={styles.page} style={{ paddingTop: 0 }}>
 
       {/* ── Split panel ── */}
       <main className={styles.split}>
@@ -80,5 +84,6 @@ export default function SplashPage() {
       <ExperienceTimeline />
 
     </div>
+    </>
   )
 }
