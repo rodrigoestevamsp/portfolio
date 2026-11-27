@@ -17,8 +17,11 @@
   font-size: var(--text-heading-lg);
   font-weight: var(--font-weight-med);
   letter-spacing: var(--tracking-normal);
+  line-height: 1.1;
   color: var(--color-text-muted);
   text-transform: lowercase;
+  /* sit tight on top of the heading: cancel most of the column gap */
+  margin-bottom: calc(var(--space-1) - var(--space-6));
 }
 
 .ctaHeading {

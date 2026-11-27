@@ -1,5 +1,6 @@
 .hero {
-  padding: 144px 28px 80px;
+  /* side padding matches the bio and experience sections */
+  padding: 144px clamp(24px, 5vw, 80px) 80px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -112,7 +113,7 @@
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 809px) {
   .hero {
-    padding: 100px 16px 52px;
+    padding: 100px clamp(24px, 5vw, 80px) 52px;
     gap: 12px;
   }
 
