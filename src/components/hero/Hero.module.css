@@ -48,8 +48,10 @@
 
 .nameWord {
   display: block;
+  font-family: var(--font-family-name);
+  font-optical-sizing: auto; /* large size → Inter Display cut */
   font-size: var(--text-display-xl);
-  font-weight: var(--font-weight-bld);
+  font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 1em;
   color: var(--color-text);
