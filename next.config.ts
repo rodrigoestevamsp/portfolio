@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       permanent: false,
     }))
   },
+  // Static HTML pages in public/<name>/index.html, served at /<name>
+  async rewrites() {
+    return [{ source: '/enter', destination: '/enter/index.html' }]
+  },
 }
 
 export default nextConfig

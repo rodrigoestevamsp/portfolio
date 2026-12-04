@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Serif:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ===== Enter design language =====
+   Serif light for headlines · Geist for UI · Geist Mono uppercase labels
+   Black / #333 text · #F3F3F3 surfaces · #F5F5F1 warm off-white · #171715 dark
+   Single accent: Enter orange #FFAE35 = "look here / act here" */
+:root{
+  --black:#000; --dark:#171715; --ink:#1A1A18; --text:#333333; --mid:#6B6A65; --muted:#9C9B94; --faint:#B9B8B1;
+  --line:#E6E6E3; --line-2:#EFEFEC; --surf:#F3F3F3; --warm:#F5F5F1; --white:#FFFFFF;
+  --orange:#FFAE35; --orange-ink:#8A5300; --orange-bg:#FFF4E3;
+  --green:#3F7D4E; --green-bg:#EAF3EC;
+  --serif:"Noto Serif",Georgia,serif;
+  --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --cw:440px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--white);color:var(--text);font:400 14px/1.45 var(--sans);-webkit-font-smoothing:antialiased;min-width:1280px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:300}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.s{width:13px;height:13px}
+
+/* presenter */
+.presenter{height:46px;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:12px;color:var(--mid)}
+.presenter .ttl{font:400 16px var(--serif);color:var(--black)}
+.steps{display:flex;gap:2px;margin-left:12px;background:var(--white);padding:3px;border-radius:8px}
+.steps button{padding:5px 12px;border-radius:6px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mid)}
+.steps button.on{background:var(--black);color:var(--white)}
+.presenter .sp{flex:1}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mid)}
+.toggle i{width:28px;height:16px;border-radius:99px;background:var(--faint);position:relative;transition:.2s}
+.toggle i:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.2s}
+body[data-notes="1"] .toggle i{background:var(--black)}
+body[data-notes="1"] .toggle i:after{left:14px}
+.link{color:var(--mid);text-decoration:underline;text-underline-offset:3px;font-size:12px}
+
+/* app shell */
+.app{margin:0;height:100vh;min-height:640px;background:var(--white);border-radius:0;display:flex;flex-direction:column;overflow:hidden;position:relative;border:0}
+.work{flex:1;min-height:0;display:flex}
+
+/* ===== top bar (v3) ===== */
+.topbar{height:68px;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:0 22px;border-bottom:1px solid var(--line);background:var(--white);position:relative;z-index:30}
+.tb-l{display:flex;align-items:center;gap:24px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;font:400 19px var(--serif);color:var(--black)}
+.brand-mark{width:28px;height:28px;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;font:400 15px var(--serif)}
+.tnav{display:flex;gap:22px}
+.tnav a{font:500 14px var(--sans);color:var(--mid);text-decoration:none;position:relative;cursor:pointer}
+.tnav a.on{color:var(--black)}
+.tnav a{display:inline-flex;align-items:center;gap:6px}
+.tnav a .badge{min-width:22px;height:16px;border-radius:99px;background:var(--orange);color:var(--black);font:600 10px var(--sans);display:grid;place-items:center;padding:0 5px}
+.search{position:relative;width:min(520px,100% - 40px);justify-self:center}
+.sbox{height:46px;display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;border:1px solid var(--line);border-radius:99px;background:#FAF9F6;transition:.15s}
+.search.open .sbox,.sbox:focus-within{background:var(--white);border-color:var(--faint);box-shadow:0 8px 24px -12px rgba(0,0,0,.2)}
+.sbox svg{color:var(--mid)}
+.sbox input{flex:1;border:0;outline:0;background:transparent;font:400 14px var(--sans);color:var(--black);min-width:0}
+.sbox input::placeholder{color:var(--muted)}
+.kbd{font:500 10.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:var(--white)}
+.sclear{width:18px;height:18px;border-radius:50%;background:var(--faint);color:var(--white);display:none;place-items:center}
+.search.has .sclear{display:grid}
+.search.has .kbd{display:none}
+.sdiv{width:1px;height:22px;background:var(--line)}
+.sask{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:99px;font:500 12.5px var(--sans);color:var(--black)}
+.sask:hover{background:var(--surf)}
+.sask svg{color:var(--orange)}
+.tb-r{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.pill{height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font:500 13.5px var(--sans);color:var(--black);background:var(--white)}
+.pill:hover{border-color:var(--faint)}
+.circ{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--black);position:relative}
+.circ .live{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 2px var(--white)}
+.me{display:flex;align-items:center;gap:6px}
+.me .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3A3A36,#171715);color:#E8E6DF;display:grid;place-items:center;font:500 12px var(--sans)}
+.me svg{color:var(--mid)}
+
+/* results */
+.sres{position:absolute;top:54px;left:0;right:0;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.28);padding:8px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:.15s;max-height:70vh;overflow:auto}
+.search.open .sres{opacity:1;transform:none;pointer-events:auto}
+.sseg{display:flex;gap:4px;padding:6px;margin-bottom:4px}
+.sseg button{padding:5px 12px;border-radius:99px;font:500 12.5px var(--sans);color:var(--mid)}
+.sseg button.on{background:var(--surf);color:var(--black)}
+.sgrp{padding:8px 10px 4px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 10px;border-radius:10px}
+.srow:hover,.srow.act{background:var(--surf)}
+.srow .ic{width:30px;height:30px;border-radius:8px;background:var(--warm);border:1px solid var(--line);display:grid;place-items:center;flex:none;font:400 13px var(--serif);color:var(--black)}
+.srow .ic.dk{background:var(--dark);color:var(--white);border-color:var(--dark)}
+.srow .ic.or{background:var(--orange-bg);border-color:#FFD9A0;color:var(--orange-ink)}
+.srow .tx{flex:1;min-width:0}
+.srow .tx b{display:block;font:600 13.5px var(--sans);color:var(--black)}
+.srow .tx span{font-size:12px;color:var(--mid)}
+.srow .rt{font:500 10.5px var(--mono);letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.srow .rt.hot{background:var(--orange);color:var(--black);padding:2px 6px;border-radius:4px}
+.sask-row{margin:6px 4px 2px;border-top:1px solid var(--line-2);padding-top:6px}
+.sempty{padding:14px 12px;color:var(--mid);font-size:13px}
+.sfoot{display:flex;gap:14px;padding:8px 12px 4px;border-top:1px solid var(--line-2);margin-top:6px}
+.rail{width:60px;flex:none;background:var(--dark);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px}
+.logo{font:400 20px var(--serif);color:var(--white);margin-bottom:18px}
+.nav{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;color:#8E8D86;position:relative}
+.nav.on{background:#2A2A27;color:var(--white)}
+.nav .badge{position:absolute;top:4px;right:3px;min-width:16px;height:16px;border-radius:99px;background:var(--orange);color:var(--black);font:600 10px var(--sans);display:grid;place-items:center;padding:0 4px}
+.rail .sp{flex:1}
+.avatar{width:30px;height:30px;border-radius:50%;background:#3A3A36;color:#E8E6DF;display:grid;place-items:center;font:500 11px var(--sans)}
+
+/* queue */
+.queue{width:320px;flex:none;border-right:1px solid var(--line);background:var(--warm);display:flex;flex-direction:column;overflow:hidden;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.queue>*{min-width:320px}
+body[data-composer="1"] .queue{width:0;border-right:0}
+.qhead{padding:24px 22px 16px}
+.greet{font:300 26px/1.15 var(--serif);color:var(--black);margin:6px 0 16px;letter-spacing:-.01em}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;background:var(--white)}
+.kpi{padding:10px 12px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font:500 22px/1 var(--sans);color:var(--black);font-variant-numeric:tabular-nums}
+.kpi span{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi.hot b{color:var(--black)}
+.kpi.hot{background:var(--orange-bg)}
+.qsec{display:flex;justify-content:space-between;padding:14px 22px 6px}
+.qlist{padding:0 10px}
+.qi{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;position:relative}
+.qi:hover{background:rgba(0,0,0,.03)}
+.qi.sel{background:var(--white);box-shadow:0 0 0 1px var(--line),0 2px 8px -4px rgba(0,0,0,.12);border-radius:0 8px 8px 0}
+.qi.sel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--black)}
+.qi.sel:after{content:"";position:absolute;left:2px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(180deg,var(--orange) 0 1.5px,transparent 1.5px 4px)}
+.qi .main{flex:1;min-width:0}
+.qi .who{font:600 14px var(--sans);color:var(--black)}
+.qi .what{font-size:13px;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due{font:500 11px var(--mono);letter-spacing:.04em;padding:3px 7px;border-radius:5px;background:var(--surf);color:var(--text);white-space:nowrap}
+.due.hot{background:var(--orange);color:var(--black)}
+.vip{font:500 9.5px var(--mono);letter-spacing:.1em;color:var(--orange-ink);margin-left:6px}
+.qw{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;font-size:13px;color:var(--mid)}
+.qw b{font-weight:500;color:var(--text)}
+.qw .st{margin-left:auto;font:400 10.5px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.qw.moved{background:var(--surf);animation:flash 1.6s ease}
+@keyframes flash{0%{background:var(--orange-bg)}100%{background:var(--surf)}}
+.spin{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--faint);border-top-color:var(--black);animation:sp 1.4s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.qfoot{margin-top:auto;padding:12px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+
+/* detail */
+.detail{flex:1;min-width:0;overflow-y:auto;position:relative}
+.dinner{max-width:880px;margin:0 auto;padding:26px 44px 110px}
+.guest{display:flex;align-items:center;gap:12px}
+.gm{width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--white);display:grid;place-items:center;font:400 13px var(--serif)}
+.gname{font:600 14px var(--sans);color:var(--black)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:18px}
+.dtitle{font:300 38px/1.1 var(--serif);color:var(--black);margin:0;letter-spacing:-.015em}
+.dsub{margin-top:8px}
+.clock{flex:none;text-align:right;border-radius:8px;padding:10px 14px;background:var(--orange-bg);border:1px solid #FFD9A0}
+.clock .mono{color:var(--orange-ink)}
+.clock b{display:block;font:600 20px/1.15 var(--sans);color:var(--black);margin-top:2px}
+.clock span{font-size:12px;color:var(--orange-ink);font-weight:500}
+
+/* stay strip */
+.stay{margin:24px 0 28px}
+.stay-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.strip{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.day{padding:9px 8px 26px;border-right:1px solid var(--line-2);min-height:92px;position:relative}
+.day:last-child{border-right:0}
+.day.in{background:var(--warm)}
+.day .dn{display:flex;justify-content:space-between;font:400 10.5px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.day .dn b{color:var(--black);font-weight:500}
+/* v5 · focus day = playhead: black line, dark counter chip, striped orange band */
+.day.focus{background:
+  repeating-linear-gradient(90deg,rgba(255,174,53,.55) 0 1.5px,transparent 1.5px 5px) left bottom/100% 16px no-repeat,
+  var(--orange-bg)}
+.day.focus:before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--black);z-index:2;pointer-events:none}
+.day.focus .dn{justify-content:flex-start;gap:6px;margin:-3px 0 0 -2px;width:max-content;padding:3px 7px;border-radius:5px;background:var(--black);color:var(--white);font-weight:500;letter-spacing:.1em}
+.day.focus .dn span{color:var(--white)}
+.day.focus .dn span+span{color:var(--orange)}
+
+/* v5 · arrival flight card (boarding-pass style) */
+.trip{border:1px solid var(--line);border-radius:8px;padding:16px 20px 0;margin-bottom:10px;background:var(--white)}
+.trip-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px}
+.tp b{display:block;font:300 32px/1 var(--serif);color:var(--black);letter-spacing:-.01em;white-space:nowrap}
+.tp b em{font:500 28px/1 var(--sans);font-style:normal;letter-spacing:-.01em;color:var(--orange-ink)}
+.tp.r b em{color:var(--black)}
+.tp span{display:block;margin-top:7px;font-size:12px;color:var(--mid);white-space:nowrap}
+.tp.r{text-align:right}
+.arc{position:relative;height:56px}
+.arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arc .dur{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font:500 11px var(--mono);letter-spacing:.06em;color:var(--mid);background:var(--white);padding:0 8px;white-space:nowrap}
+.arc .end{position:absolute;top:46px;width:9px;height:9px;border-radius:50%;background:var(--white);border:1.5px solid var(--faint);transform:translate(-50%,-50%)}
+.arc .end.s{left:2%;border-color:var(--black);box-shadow:0 0 0 5px var(--orange-bg)}
+.arc .end.e{left:98%}
+.arc .plane{position:absolute;left:54.8%;top:18px;width:18px;height:18px;transform:translate(-50%,-50%) rotate(90deg);color:var(--black)}
+.trip-m{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;border-top:1px dashed var(--line);padding:11px 0 13px}
+.trip-m div{font-size:12px;color:var(--muted)}
+.trip-m b{display:flex;align-items:center;gap:6px;margin-top:2px;font:500 13.5px var(--sans);color:var(--black)}
+.copy{color:var(--muted);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px}
+.copy:hover{background:var(--surf);color:var(--black)}
+.copy.ok{color:var(--green)}
+.ev{display:flex;align-items:baseline;gap:5px;margin-top:6px;font-size:11.5px;line-height:1.3;color:var(--text)}
+.ev .d{width:6px;height:6px;border-radius:50%;flex:none;transform:translateY(-1px);background:var(--faint)}
+.ev .d.ok{background:var(--green)} .ev .d.hot{background:var(--orange)} .ev .d.w{background:var(--black)}
+.ev.b{font-weight:600;color:var(--black)}
+.ev.occ{font:italic 400 12px var(--serif);color:var(--orange-ink)}
+.ev.new{animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hold{position:absolute;top:0;bottom:0;left:calc(100%/8*2 + 100%/8*.75);border-left:2px dashed var(--orange);pointer-events:none}
+.hold span{position:absolute;bottom:6px;left:6px;font:500 10px var(--mono);letter-spacing:.04em;color:var(--black);background:var(--orange);padding:2px 6px;border-radius:4px;white-space:nowrap}
+
+/* decision */
+.decision{border:2px solid var(--black);border-radius:10px;overflow:hidden}
+.dec-h{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--black);color:var(--white)}
+.dec-h .mono{color:#CFCEC7}
+.dec-h .q{font:600 15px var(--sans)}
+.cmp{display:grid;grid-template-columns:150px 1fr 1fr}
+.cmp>div{padding:12px 18px;border-top:1px solid var(--line-2);display:flex;align-items:center;gap:8px;font-size:13px}
+.cmp .rl{color:var(--muted);font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cmp .colB{background:#FFFBF4}
+.cmp .head{border-top:0;flex-direction:column;align-items:flex-start;gap:2px;padding-top:16px;padding-bottom:14px}
+.cmp .head .opt{display:flex;gap:8px;align-items:center}
+.cmp .head .name{font:600 15px var(--sans);color:var(--black)}
+.cmp .head .price{font:300 34px/1.05 var(--serif);color:var(--black);letter-spacing:-.01em}
+.cmp .head .sub{font-size:12px;color:var(--muted)}
+.lead{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--black);color:var(--white);padding:2px 6px;border-radius:4px}
+.yes{color:var(--green);font-weight:600}
+.no{color:var(--orange-ink);font-weight:600}
+.yes svg,.no svg{margin-right:-2px}
+.need{font-weight:600;color:var(--black)}
+
+/* aurelia card (dark) */
+.ai{margin-top:14px;border-radius:10px;background:var(--dark);color:#E9E8E2;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
+.ai .mono{color:#9C9B94;display:flex;align-items:center;gap:6px}
+.ai .mono svg{color:var(--orange)}
+.ai .say{font:500 19px/1.3 var(--sans);color:var(--white);grid-column:1}
+.ai .say em{font-style:normal;color:var(--orange)}
+.ai .why{font-size:13px;color:#B9B8B1;grid-column:1}
+.ai .gap{grid-column:2;grid-row:1/4;align-self:center;display:flex;gap:8px;align-items:center;border:1px dashed #5A5953;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#E9E8E2;max-width:220px}
+.ai .gap svg{color:var(--orange)}
+.ai ul{grid-column:1/3;margin:6px 0 0;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.ai li{font-size:12px;background:#26261F;border:1px solid #34342E;padding:4px 9px;border-radius:99px;color:#D7D5CD;display:flex;gap:6px;align-items:center}
+.ai li svg{color:var(--orange)}
+.ai .upd{font:500 9.5px var(--mono);background:var(--orange);color:var(--black);padding:1px 6px;border-radius:4px;letter-spacing:.06em}
+.thinking{display:flex;gap:10px;align-items:center;font-size:14px;color:#D7D5CD}
+.pulse{display:inline-flex;gap:4px}
+.pulse i{width:5px;height:5px;border-radius:50%;background:var(--orange);animation:p 1s infinite}
+.pulse i:nth-child(2){animation-delay:.15s}.pulse i:nth-child(3){animation-delay:.3s}
+@keyframes p{0%,100%{opacity:.25}50%{opacity:1}}
+.ai>*{animation:rise .3s ease}
+
+/* guide result */
+.gcard{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;animation:rise .3s ease}
+.gcard[data-g="none"]{display:none}
+.gq{padding:9px 14px;background:var(--warm);font-size:12.5px;color:var(--mid);display:flex;gap:10px}
+.gq .mono{flex:none}
+.ga{display:none;gap:10px;align-items:center;padding:12px 14px;font-size:13.5px;color:var(--text)}
+.ga b{font-weight:600;color:var(--black)}
+.ga .sp{flex:1}
+.gcard[data-g="working"] [data-gs="working"],.gcard[data-g="ack"] [data-gs="ack"],.gcard[data-g="done"] [data-gs="done"],.gcard[data-g="applied"] [data-gs="applied"],.gcard[data-g="kept"] [data-gs="kept"]{display:flex}
+
+/* know */
+.know{margin-top:10px;border:1px dashed var(--faint);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.know input{flex:1;border:0;outline:none;font:400 14px var(--sans);color:var(--black);background:transparent}
+.know input::placeholder{color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--white);border-radius:6px;padding:4px 9px;font-size:12px;color:var(--text);white-space:nowrap}
+.chip:hover{border-color:var(--faint)}
+.noted{margin-top:10px;border:1px solid #FFD9A0;background:var(--orange-bg);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.noted .t{flex:1;font-size:14px;color:var(--black)}
+.noted .t b{font-weight:600}
+.noted .mono{color:var(--orange-ink)}
+.saved{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--orange-ink);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:11px 18px;font:500 13.5px var(--sans);border:1px solid var(--line);background:var(--white);color:var(--black);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--faint)}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.btn.pri:hover{background:#FFA21A}
+.btn.dark{background:var(--black);border-color:var(--black);color:var(--white)}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.ghost{border-color:transparent;color:var(--mid)}
+.actions{display:flex;gap:10px;align-items:center;margin-top:20px}
+.actions .sp{flex:1}
+
+/* guide popover */
+.gwrap{position:relative}
+.pop{position:absolute;bottom:calc(100% + 10px);left:0;width:420px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:0 24px 48px -16px rgba(0,0,0,.25);z-index:20;opacity:0;transform:translateY(6px);pointer-events:none;transition:.18s}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 14px var(--sans);outline:none;margin-top:8px}
+.pop input:focus{border-color:var(--black)}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pop-f{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-2)}
+
+/* composer */
+.composer{width:0;flex:none;overflow:hidden;transition:width .35s cubic-bezier(.2,.7,.2,1);background:var(--warm);border-left:1px solid var(--line)}
+body[data-composer="1"] .composer{width:var(--cw)}
+.cin{width:var(--cw);height:100%;display:flex;flex-direction:column}
+.ch{padding:20px 22px 12px;display:flex;justify-content:space-between;align-items:flex-start}
+.ch h3{margin:4px 0 0;font:600 16px var(--sans);color:var(--black)}
+.chg{display:flex;align-items:center;gap:8px;padding:0 22px 10px;font-size:12px;color:var(--mid)}
+.chg .n{font:500 10px var(--mono);background:var(--orange);color:var(--black);padding:1px 6px;border-radius:4px}
+.letter{margin:0 14px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:22px 24px;font:300 15px/1.6 var(--serif);color:var(--ink);overflow-y:auto;flex:1;min-height:0;outline:none}
+body[data-composer="1"] .letter{animation:rise .45s ease .1s both}
+.letter p{margin:0 0 11px}
+.letter .o{padding-left:12px;border-left:2px solid var(--line);margin-bottom:5px}
+.letter b{font-weight:400;color:var(--black)}
+mark.diff,body[data-b="1"] .letter .bPrice{background:#FFE6BF;color:inherit;border-radius:3px;padding:0 2px}
+body[data-diff="0"] mark.diff,body[data-diff="0"] .letter .bPrice{background:transparent}
+.cfoot{padding:12px 14px 16px}
+.books{display:flex;align-items:center;gap:12px;background:var(--black);color:var(--white);border-radius:8px;padding:12px 14px}
+.books b{font:600 14px var(--sans)}
+.books .mono{color:#B9B8B1;margin-left:auto;font-size:10px}
+.cact{display:flex;gap:8px;margin-top:0;align-items:center}
+.cact .sp{flex:1}
+
+/* continue */
+.sent{display:flex;align-items:center;gap:10px;background:var(--green-bg);color:#24502F;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:18px;animation:rise .4s ease}
+.sent b{font-weight:600}
+.sent .sp{flex:1}
+.sent .btn{background:transparent;border-color:#C5DBCB;color:#24502F}
+.plan{margin-top:8px}
+.pg{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.pg-h{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--warm)}
+.pg-h b{font:600 14px var(--sans);color:var(--black)}
+.pg-h .st{margin-left:auto;display:flex;gap:6px;align-items:center;font:400 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.rule{display:grid;grid-template-columns:200px 22px 1fr 90px;align-items:center;padding:10px 16px;border-top:1px solid var(--line-2);font-size:13.5px}
+.rule .if{color:var(--mid)}
+.rule .if b{color:var(--black);font-weight:600}
+.rule .arr{color:var(--faint)}
+.rule .then{color:var(--black);font-weight:500}
+.owner{justify-self:end;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--surf);color:var(--mid)}
+.owner.you{background:var(--orange);color:var(--black)}
+#ruleGuide{display:none}
+body[data-b="1"] #ruleGuide{display:grid}
+.nextc{margin-top:18px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;background:var(--black);color:var(--white)}
+.nextc .mono{color:#9C9B94}
+.nextc b{font:600 15px var(--sans)}
+.nextc .sp{flex:1}
+
+/* state visibility */
+body[data-ctx="0"] [data-if]:not([data-if~="noctx"]):not([data-if~="noctx-or-thinking"]),
+body[data-ctx="1"] [data-if]:not([data-if~="ctx"]),
+body[data-ctx="2"] [data-if]:not([data-if~="thinking"]):not([data-if~="noctx-or-thinking"]){display:none !important}
+body[data-sent="1"] .unsent-only{display:none !important}
+body[data-sent="0"] .sent-only{display:none !important}
+
+/* notes */
+.pin{position:absolute;z-index:50;width:20px;height:20px;border-radius:50%;background:var(--black);color:var(--orange);font:600 10.5px var(--mono);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.9);cursor:default}
+.pin:hover + .tip{opacity:1;transform:none}
+.tip{position:absolute;z-index:51;width:240px;background:var(--black);color:#E9E8E2;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.45;opacity:0;transform:translateY(4px);transition:.15s;pointer-events:none}
+.tip b{display:block;color:var(--orange);font-weight:500;margin-bottom:2px}
+body[data-notes="0"] .pins,body[data-notes="0"] .drawer{display:none}
+.drawer{position:fixed;left:28px;bottom:28px;width:290px;max-height:44vh;overflow:auto;background:var(--black);color:#D7D5CD;border-radius:10px;padding:14px 16px;z-index:60;font-size:12px;box-shadow:0 20px 40px -10px rgba(0,0,0,.4)}
+.drawer h5{margin:0;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange);display:flex;justify-content:space-between;cursor:pointer}
+.drawer h5:after{content:"–";color:#9C9B94}
+.drawer.min h5:after{content:"+"}
+.drawer.min ol{display:none}
+.drawer ol{margin:6px 0 0;padding:0;list-style:none}
+.drawer li{display:flex;gap:10px;margin-top:10px;line-height:1.45}
+.drawer li span{width:18px;height:18px;border-radius:50%;background:#2A2A27;color:var(--orange);font:600 10px var(--mono);display:grid;place-items:center;flex:none}
+.drawer li b{color:#fff;font-weight:500}
+
+@media (max-width:1520px){:root{--cw:410px}.dinner{padding:22px 34px 110px}}
+</style>
+</head>
+<body data-b="0" data-ctx="0" data-composer="0" data-sent="0" data-notes="1" data-diff="1">
+
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="tb-l">
+      <div class="brand"><span class="brand-mark">A</span>Aurelia</div>
+      <nav class="tnav">
+        <a class="on">Decisions<span class="badge" id="badge">4</span></a>
+        <a>Guests</a>
+        <a>Calendar</a>
+        <a>Partners</a>
+      </nav>
+    </div>
+    <div class="search" id="search" data-note="search">
+      <div class="sbox">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input id="sq" placeholder="Search guests, bookings, partners…" autocomplete="off">
+        <button class="sclear" id="sclear" aria-label="Clear"><svg class="i s" viewBox="0 0 24 24" style="width:10px;height:10px;stroke-width:3"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span class="kbd">⌘K</span>
+        <span class="sdiv"></span>
+        <button class="sask" id="sAskBtn"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.9 6.5 7.2 7.2-4.3.7-6.5 2.9-7.2 7.2-.7-4.3-2.9-6.5-7.2-7.2 4.3-.7 6.5-2.9 7.2-7.2z"/></svg>Ask</button>
+      </div>
+      <div class="sres" id="sres"></div>
+    </div>
+    <div class="tb-r">
+      <div class="me"><span class="av">SM</span><svg class="i s" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    </div>
+  </header>
+
+  <div class="work">
+
+  <!-- QUEUE -->
+  <aside class="queue">
+    <div class="qhead">
+      <div class="greet">Good morning, Sofia</div>
+      <div class="kpis" data-note="kpis">
+        <div class="kpi hot"><b id="needN">4</b><span>Need you</span></div>
+        <div class="kpi"><b id="watchN">9</b><span>Handling</span></div>
+        <div class="kpi"><b>31</b><span>Done</span></div>
+      </div>
+    </div>
+
+    <div class="qsec"><span class="mono">Needs you</span></div>
+    <div class="qlist">
+      <button class="qi"><div class="main"><div class="who">Okafor</div><div class="what">Late checkout</div></div><span class="due hot">1h 20m</span></button>
+      <button class="qi sel unsent-only"><div class="main"><div class="who">Duval<span class="vip">VIP</span></div><div class="what">Sunday boat · guests must choose</div></div><span class="due hot">Thu 18:00</span></button>
+      <button class="qi"><div class="main"><div class="who">Tanaka</div><div class="what">Allergy vs. tasting menu</div></div><span class="due">17:00</span></button>
+      <button class="qi"><div class="main"><div class="who">Rossi</div><div class="what">Restaurant closed</div></div><span class="due">Wed</span></button>
+    </div>
+
+    <div class="qsec"><span class="mono">Aurelia is handling</span></div>
+    <div class="qlist">
+      <button class="qw moved sent-only" data-note="moved"><span class="spin"></span><span><b>Duval</b> · Boat</span><span class="st">Guests</span></button>
+      <button class="qw"><span class="spin"></span><span><b>Duval</b> · Spa</span><span class="st">Provider</span></button>
+      <button class="qw"><span class="spin"></span><span><b>Haas</b> · Helicopter</span><span class="st">16:00</span></button>
+      <button class="qw"><span class="spin"></span><span><b>Lindqvist</b> · Arrival</span><span class="st">Flight</span></button>
+    </div>
+    <div class="qfoot"><span class="mono">Done today · 31</span><span class="mono">View ›</span></div>
+  </aside>
+
+  <!-- DETAIL -->
+  <main class="detail" id="detail">
+    <div class="dinner">
+      <div class="guest">
+        <span class="gm">D</span><span class="gname">Hélène &amp; Marc Duval</span>
+        <span class="mono">Suite 501 · Fri–Tue · 2nd stay</span>
+      </div>
+
+      <div class="top unsent-only">
+        <div>
+          <h1 class="dtitle">Sunday boat: <br>the guests must choose</h1>
+        </div>
+        <div class="clock" data-note="clock"><div class="mono">Hold ends</div><b>Thu 18:00</b><span>2d 8h left</span></div>
+      </div>
+      <div class="top sent-only">
+        <div><h1 class="dtitle">Over to Aurelia</h1><div class="mono dsub">You'll only hear back if a rule below fires</div></div>
+      </div>
+      <div class="sent sent-only"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Sent to the Duvals</b> · email · 09:52</span><span class="sp"></span><button class="btn sm" id="undo">Undo <span id="undoT">0:30</span></button></div>
+
+      <!-- stay -->
+      <section class="stay" data-note="stay">
+        <div class="stay-h"><span class="mono">Their stay</span><button class="link" style="font-size:11.5px">Full itinerary</button></div>
+        <div class="trip">
+          <div class="trip-r">
+            <div class="tp"><b><em>CDG</em> 12:05</b><span>Fri 4 Dec · Paris, Terminal 2F</span></div>
+            <div class="arc">
+              <svg viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M8 46 Q200 -10 392 46" fill="none" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>
+                <path d="M8 46 Q200 -10 392 46" fill="none" stroke="var(--black)" stroke-width="1.5" pathLength="100" stroke-dasharray="55 100" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="end s"></span><span class="end e"></span>
+              <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" transform="translate(.5 0)"/></svg>
+              <span class="dur">1h 25m</span>
+            </div>
+            <div class="tp r"><b>13:30 <em>NCE</em></b><span>Nice, Terminal 2 · Fri 4 Dec</span></div>
+          </div>
+          <div class="trip-m">
+            <div>Flight<b>Air France 7710</b></div>
+            <div>Booking<b>QX7P2L<button class="copy" id="copyRef" aria-label="Copy booking reference"><svg class="i s" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg></button></b></div>
+            <div>Travellers<b>2 · Hélène &amp; Marc</b></div>
+            <div>Transfer<b>Car at arrivals</b></div>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="day"><div class="dn"><b>Today</b><span>1</span></div>
+            <div class="ev unsent-only"><span class="d w"></span>Spa · waiting</div>
+            <div class="ev sent-only new"><span class="d w"></span>Ask boat</div>
+          </div>
+          <div class="day"><div class="dn"><span>Wed</span><span>2</span></div>
+            <div class="ev sent-only new"><span class="d w"></span>Spa · 17:00</div>
+          </div>
+          <div class="day"><div class="dn"><span>Thu</span><span>3</span></div>
+            <div class="ev sent-only new b"><span class="d hot"></span>12:00 · you</div>
+          </div>
+          <div class="day in"><div class="dn"><b>Fri</b><span>4</span></div><div class="ev"><span class="d ok"></span>Airport</div></div>
+          <div class="day in"><div class="dn"><span>Sat</span><span>5</span></div><div class="ev"><span class="d ok"></span>Dinner</div><div class="ev"><span class="d w"></span>Spa?</div></div>
+          <div class="day in focus"><div class="dn"><span>Sun</span><span>6</span></div>
+            <div class="ev occ new" data-if="ctx">10th anniversary</div>
+            <div class="ev b unsent-only"><span class="d hot"></span>Boat</div>
+            <div class="ev sent-only"><span class="d w"></span>Boat</div>
+          </div>
+          <div class="day in"><div class="dn"><span>Mon</span><span>7</span></div></div>
+          <div class="day in"><div class="dn"><span>Tue</span><span>8</span></div><div class="ev" style="color:var(--muted)">Out</div></div>
+          <div class="hold"><span>Hold · Thu 18:00</span></div>
+        </div>
+      </section>
+
+      <!-- UNSENT: decision -->
+      <div class="unsent-only">
+        <div class="decision" data-note="decision">
+          <div class="dec-h"><span class="q">Your decision: what do we offer them?</span></div>
+          <div class="cmp">
+            <div class="head"></div>
+            <div class="head colB"><div class="opt"><span class="mono">B</span><span class="lead">Aurelia's pick</span></div><span class="name">Private cruise</span><span class="price"><span class="bPrice">€1,400</span></span><span class="sub"><span class="bDur">2 hours</span> · Calanque</span></div>
+            <div class="head"><div class="opt"><span class="mono">A</span></div><span class="name">Shared cruise</span><span class="price">€700</span><span class="sub">Up to 24 guests</span></div>
+
+            <div class="rl">Private</div>
+            <div class="colB yes"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yes</div>
+            <div class="no"><svg class="i s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Shared</div>
+
+            <div class="rl">Budget €1,000</div>
+            <div class="colB no"><svg class="i s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>+<span class="bOver">€400</span></span></div>
+            <div class="yes"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Within</div>
+
+            <div class="rl">Guests must</div>
+            <div class="colB need">Approve the price</div>
+            <div class="need">Accept shared</div>
+          </div>
+        </div>
+
+        <!-- Aurelia -->
+        <div class="ai" data-note="ai">
+          <div class="mono" data-if="noctx"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.9 6.5 7.2 7.2-4.3.7-6.5 2.9-7.2 7.2-.7-4.3-2.9-6.5-7.2-7.2 4.3-.7 6.5-2.9 7.2-7.2z"/></svg>Aurelia</div>
+          <div class="say" data-if="noctx">Offer both. <em>Lead with B.</em></div>
+          <div class="why" data-if="noctx">Privacy is their stated priority.</div>
+
+          <div class="thinking" data-if="thinking"><span class="pulse"><i></i><i></i><i></i></span>Reconsidering…</div>
+
+          <div class="mono" data-if="ctx"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.9 6.5 7.2 7.2-4.3.7-6.5 2.9-7.2 7.2-.7-4.3-2.9-6.5-7.2-7.2 4.3-.7 6.5-2.9 7.2-7.2z"/></svg>Aurelia <span class="upd">Updated</span></div>
+          <div class="say" data-if="ctx">Lead with B, <em>firmly.</em></div>
+          <div class="why" data-if="ctx">A private sunset on their anniversary.</div>
+          <ul data-if="ctx">
+            <li><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Draft mentions the anniversary</li>
+            <li><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saturday dinner unchanged</li>
+            <li><svg class="i s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>After send: ask Calanque for an anniversary touch</li>
+          </ul>
+        </div>
+
+        <!-- guide result -->
+        <div class="gcard" id="gCard" data-g="none">
+          <div class="gq"><span class="mono">You</span><span id="gQ"></span></div>
+          <div class="ga" data-gs="working"><span class="pulse"><i></i><i></i><i></i></span>Asking Calanque…</div>
+          <div class="ga" data-gs="ack"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>On it. I'll report back here.</div>
+          <div class="ga" data-gs="done"><span><b>90 min · €1,200</b> <span style="color:var(--mid)">· still +€200</span></span><span class="sp"></span><button class="btn sm pri" id="gApply">Use €1,200</button><button class="btn sm" id="gKeep">Keep €1,400</button></div>
+          <div class="ga" data-gs="applied"><svg class="i s" viewBox="0 0 24 24" style="color:var(--green)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Option B is now <b>€1,200 · 90 min</b>, held to Thu 18:00</span><span class="sp"></span><button class="link" id="gUndo">Undo</button></div>
+          <div class="ga" data-gs="kept"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Keeping €1,400 · 2 hours</div>
+        </div>
+
+        <div data-if="ctx">
+          <div class="noted" data-note="know">
+            <svg class="i" viewBox="0 0 24 24" style="color:var(--orange-ink)"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg>
+            <span class="t"><b id="kShown">10th wedding anniversary on Sunday</b></span>
+            <span class="saved"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saved to profile</span>
+            <button class="link" id="kEdit">Edit</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn pri" id="openComposer" data-note="review">Review message <svg class="i s" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="gwrap">
+            <button class="btn" id="guideBtn" data-note="guide"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.9 6.5 7.2 7.2-4.3.7-6.5 2.9-7.2 7.2-.7-4.3-2.9-6.5-7.2-7.2 4.3-.7 6.5-2.9 7.2-7.2z"/></svg>Guide Aurelia</button>
+            <div class="pop" id="guidePop">
+              <span class="mono">Tell Aurelia</span>
+              <input id="gText" placeholder="e.g. ask the operator about…">
+              <div class="gchips">
+                <button class="chip" data-g="Ask Calanque for a rate closer to €1,000">Closer to €1,000</button>
+                <button class="chip" data-g="Find other private boats on Sunday">Other private boats</button>
+                <button class="chip" data-g="Check Monday instead">Another evening</button>
+              </div>
+              <div class="pop-f"><span class="mono" style="font-size:10px">Talks to providers · never to guests</span><span style="display:flex;gap:6px"><button class="btn sm ghost" id="gCancel">Cancel</button><button class="btn sm dark" id="gSend">Send</button></span></div>
+            </div>
+          </div>
+          <span class="sp"></span>
+        </div>
+      </div>
+
+      <!-- SENT: plan -->
+      <div class="sent-only">
+        <div class="stay-h"><span class="mono">What happens next</span><button class="link" style="font-size:11.5px">Edit rules</button></div>
+        <div class="plan" data-note="plan">
+          <div class="pg">
+            <div class="pg-h"><b>Boat</b><span class="st"><span class="spin"></span>Waiting on guests</span></div>
+            <div class="rule" id="ruleGuide"><span class="if"><b>Agreed</b> with Calanque</span><span class="arr">→</span><span class="then">90 min · €1,200 held</span><span class="owner">Aurelia</span></div>
+            <div class="rule"><span class="if">They pick <b>B</b></span><span class="arr">→</span><span class="then">Book private · <span class="bPrice">€1,400</span></span><span class="owner">Aurelia</span></div>
+            <div class="rule"><span class="if">They pick <b>A</b></span><span class="arr">→</span><span class="then">Book shared · release hold</span><span class="owner">Aurelia</span></div>
+            <div class="rule"><span class="if">Anything else</span><span class="arr">→</span><span class="then">Draft a reply for you</span><span class="owner you">You</span></div>
+            <div class="rule"><span class="if"><b>No reply</b> · Thu 12:00</span><span class="arr">→</span><span class="then">Extend hold, call you</span><span class="owner you">You</span></div>
+          </div>
+          <div class="pg">
+            <div class="pg-h"><b>Spa</b><span class="st"><span class="spin"></span>Waiting on Thalassa</span></div>
+            <div class="rule"><span class="if">Every 2h</span><span class="arr">→</span><span class="then">Follow up</span><span class="owner">Aurelia</span></div>
+            <div class="rule"><span class="if"><b>No answer</b> · Wed 17:00</span><span class="arr">→</span><span class="then">Hold alternative, call you</span><span class="owner you">You</span></div>
+          </div>
+          <div class="pg">
+            <div class="pg-h"><b>Airport · Dinner</b><span class="st" style="color:var(--green)">Confirmed · reconfirm 24h before</span></div>
+          </div>
+        </div>
+        <div class="nextc" data-note="next"><div><div class="mono">Next for you</div><b>Okafor · Late checkout</b></div><span class="sp"></span><span class="due hot">1h 08m</span><button class="btn pri sm">Open</button></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- COMPOSER -->
+  <aside class="composer">
+    <div class="cin">
+      <div class="ch"><div><span class="mono">To the guests · email</span><h3>Hélène &amp; Marc Duval</h3></div><button class="btn sm ghost" id="closeComposer">Close</button></div>
+      <div class="chg" data-if="ctx"><span class="n">3</span>changes from your note · <button class="link" id="diffT">hide</button></div>
+      <div class="letter" contenteditable="true" spellcheck="false" data-note="letter">
+        <p>Dear Mr. and Mrs. Duval,</p>
+        <p>We look forward to welcoming you on Friday<span data-if="ctx"><mark class="diff">, and to celebrating your tenth anniversary with you</mark></span>.</p>
+        <p>Sunday's private boat is fully booked, so we'd love to offer two alternatives:</p>
+        <p class="o"><b>A private sunset cruise</b> for two · <span class="bPrice">€1,400</span><span data-if="ctx"><mark class="diff"> — a lovely way to mark the evening</mark></span></p>
+        <p class="o"><b>A shared sunset cruise</b> · €700</p>
+        <p>The private cruise is above the budget you mentioned, so we'll only reserve it with your approval. <span data-if="ctx"><mark class="diff">There's no rush: </mark></span>we're holding it until Thursday at 18:00.</p>
+        <p>Warmly,<br>Sofia · Villa Serrano</p>
+      </div>
+      <div class="cfoot">
+        <div class="cact"><button class="btn sm ghost">Rewrite with Aurelia</button><span class="sp"></span><button class="btn pri" id="send">Send to the Duvals</button></div>
+      </div>
+    </div>
+  </aside>
+
+  </div>
+</div>
+
+
+<script>
+const B=document.body,$=s=>document.querySelector(s);
+$('#copyRef').onclick=e=>{const b=e.currentTarget;try{navigator.clipboard&&navigator.clipboard.writeText('QX7P2L').catch(()=>{});}catch(_){}b.classList.add('ok');b.innerHTML='<svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg class="i s" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg>';},1400);};
+let step=1,undoTimer=null,gT=null;
+function stepUI(n){step=n;document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.step===n));}
+function counts(sent){$('#needN').textContent=sent?3:4;$('#badge').textContent=sent?3:4;$('#watchN').textContent=sent?10:9;}
+function setStep(n){
+  stepUI(n);
+  if(n===1){B.dataset.ctx="0";B.dataset.composer="0";B.dataset.sent="0";setB(false);setG('none');}
+  if(n===2){B.dataset.ctx="1";B.dataset.composer="1";B.dataset.sent="0";}
+  if(n===3){B.dataset.ctx="1";B.dataset.composer="0";B.dataset.sent="1";startUndo();}
+  counts(n===3);$('#detail').scrollTop=0;setTimeout(drawNotes,400);
+}
+function startUndo(){clearInterval(undoTimer);let t=30;$('#undoT').textContent='0:30';$('#undo').style.display='';
+  undoTimer=setInterval(()=>{t--;$('#undoT').textContent='0:'+String(t).padStart(2,'0');if(t<=0){clearInterval(undoTimer);$('#undo').style.display='none';}},1000);}
+function setG(v){$('#gCard').dataset.g=v;drawNotes();}
+function setB(on){B.dataset.b=on?"1":"0";
+  document.querySelectorAll('.bPrice').forEach(x=>x.textContent=on?'€1,200':'€1,400');
+  document.querySelectorAll('.bOver').forEach(x=>x.textContent=on?'€200':'€400');
+  document.querySelectorAll('.bDur').forEach(x=>x.textContent=on?'90 min':'2 hours');}
+
+// know
+$('#kEdit').onclick=()=>{B.dataset.ctx="0";drawNotes();};
+// composer
+$('#openComposer').onclick=()=>{B.dataset.composer="1";setTimeout(drawNotes,400);};
+$('#closeComposer').onclick=()=>{B.dataset.composer="0";setTimeout(drawNotes,400);};
+$('#send').onclick=()=>setStep(3);
+$('#undo').onclick=()=>{clearInterval(undoTimer);B.dataset.sent="0";B.dataset.composer="1";stepUI(2);counts(false);setTimeout(drawNotes,400);};
+$('#diffT').onclick=()=>{const on=B.dataset.diff==="1";B.dataset.diff=on?"0":"1";$('#diffT').textContent=on?"show":"hide";};
+// guide
+const pop=$('#guidePop');
+$('#guideBtn').onclick=e=>{e.stopPropagation();pop.classList.toggle('open');if(pop.classList.contains('open'))setTimeout(()=>$('#gText').focus(),50);};
+pop.onclick=e=>e.stopPropagation();
+document.addEventListener('click',()=>pop.classList.remove('open'));
+document.querySelectorAll('button[data-g]').forEach(c=>c.onclick=()=>{$('#gText').value=c.dataset.g;$('#gText').focus();});
+$('#gCancel').onclick=()=>pop.classList.remove('open');
+$('#gSend').onclick=()=>{const v=$('#gText').value.trim();if(!v)return;$('#gQ').textContent=v;pop.classList.remove('open');$('#gText').value='';
+  const rate=/rate|price|€|cheaper|closer/i.test(v);setG('working');clearTimeout(gT);gT=setTimeout(()=>setG(rate?'done':'ack'),rate?2400:1100);};
+$('#gText').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#gSend').click();}});
+$('#gApply').onclick=()=>{setB(true);setG('applied');};
+$('#gKeep').onclick=()=>setG('kept');
+$('#gUndo').onclick=()=>{setB(false);setG('done');};
+// chrome
+
+// ===== universal search (v3)
+const DATA=[
+ {g:"Guests",ic:"D",t:"Hélène & Marc Duval",s:"Suite 501 · Fri 4 – Tue 8 Dec · VIP",rt:"1 decision",hot:1,k:"duval helene marc guest vip suite 501 anniversary",go:"duval"},
+ {g:"Guests",ic:"O",t:"Adaeze Okafor",s:"Room 207 · in house",rt:"1 decision",hot:1,k:"okafor checkout guest"},
+ {g:"Guests",ic:"T",t:"Kenji Tanaka",s:"Room 118 · in house",rt:"1 decision",k:"tanaka allergy menu guest"},
+ {g:"Decisions",ic:"!",cls:"or",t:"Sunday boat · guests must choose",s:"Duval · hold ends Thu 18:00",rt:"2d 8h",hot:1,k:"duval boat sunset cruise decision hold sunday",go:"duval"},
+ {g:"Decisions",ic:"!",cls:"or",t:"Late checkout until 16:00",s:"Okafor · beyond policy",rt:"1h 20m",hot:1,k:"okafor checkout decision"},
+ {g:"Bookings",ic:"✓",t:"Airport car · Fri 14:20",s:"Duval · confirmed",rt:"Confirmed",k:"duval airport car transfer booking"},
+ {g:"Bookings",ic:"✓",t:"Le Jardin · Sat 20:00",s:"Duval · dinner for two",rt:"Confirmed",k:"duval dinner le jardin restaurant booking saturday"},
+ {g:"Bookings",ic:"◌",t:"Couples' spa · Sat 15:00",s:"Duval · Thalassa Spa",rt:"Pending",k:"duval spa thalassa booking pending"},
+ {g:"Partners",ic:"C",cls:"dk",t:"Calanque Private Charters",s:"Boats · private hold until Thu 18:00",rt:"Partner",k:"calanque boat charter cruise partner private"},
+ {g:"Partners",ic:"R",cls:"dk",t:"Riviera Sunset Cruises",s:"Boats · shared cruises",rt:"Partner",k:"riviera boat cruise partner shared sunset"},
+ {g:"Partners",ic:"T",cls:"dk",t:"Thalassa Spa",s:"Spa · awaiting reply",rt:"Partner",k:"thalassa spa partner"}
+];
+const SEGS=["All","Guests","Decisions","Bookings","Partners"];
+let seg="All",sAct=0;
+const S=$('#search'),SQ=$('#sq'),SR=$('#sres');
+function renderSearch(){
+  const q=SQ.value.trim().toLowerCase();
+  S.classList.toggle('has',!!q);
+  let items=DATA.filter(d=>(seg==="All"||d.g===seg)&&(!q||q.split(/\s+/).every(w=>(d.t+" "+d.s+" "+d.k).toLowerCase().includes(w))));
+  if(!q) items=items.filter(d=>d.hot);
+  let h='<div class="sseg">'+SEGS.map(x=>`<button data-seg="${x}" class="${x===seg?'on':''}">${x}</button>`).join('')+'</div>';
+  if(!q) h+='<div class="sgrp mono">Needs you now</div>';
+  let last="";
+  items.forEach((d,i)=>{ if(q&&d.g!==last){h+=`<div class="sgrp mono">${d.g}</div>`;last=d.g;}
+    h+=`<button class="srow" data-i="${DATA.indexOf(d)}"><span class="ic ${d.cls||''}">${d.ic}</span><span class="tx"><b>${d.t}</b><span>${d.s}</span></span><span class="rt ${d.hot&&d.g==='Decisions'?'hot':''}">${d.rt}</span></button>`;});
+  if(q&&!items.length) h+='<div class="sempty">Nothing in your records matches.</div>';
+  h+=`<div class="sask-row"><button class="srow" id="askRow"><span class="ic or"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.9 6.5 7.2 7.2-4.3.7-6.5 2.9-7.2 7.2-.7-4.3-2.9-6.5-7.2-7.2 4.3-.7 6.5-2.9 7.2-7.2z"/></svg></span><span class="tx"><b>${q?'Ask Aurelia: “'+SQ.value.trim()+'”':'Ask Aurelia anything'}</b><span>${q?'Searches across stays, partners and messages':'e.g. “which guests arrive Friday?”'}</span></span><span class="rt">↵</span></button></div>`;
+  h+='<div class="sfoot"><span class="mono" style="font-size:10px">↑↓ navigate</span><span class="mono" style="font-size:10px">↵ open</span><span class="mono" style="font-size:10px">esc close</span></div>';
+  SR.innerHTML=h;
+  const rows=[...SR.querySelectorAll('.srow')]; sAct=Math.min(sAct,rows.length-1); rows.forEach((r,i)=>r.classList.toggle('act',i===sAct));
+  SR.querySelectorAll('[data-seg]').forEach(b=>b.onclick=e=>{e.stopPropagation();seg=b.dataset.seg;sAct=0;renderSearch();SQ.focus();});
+  rows.forEach(r=>r.onclick=e=>{e.stopPropagation();openResult(r);});
+}
+function openSearch(){S.classList.add('open');renderSearch();}
+function closeSearch(){S.classList.remove('open');}
+function openResult(r){
+  closeSearch(); SQ.blur();
+  const d=DATA[+r.dataset.i];
+  if(d&&d.go==='duval'){ if(B.dataset.sent==="1") setStep(1); $('#detail').scrollTop=0; const q=document.querySelector('.qi.sel'); q&&q.animate([{background:'#FFF4E3'},{background:'#fff'}],{duration:1200}); }
+}
+SQ.addEventListener('focus',openSearch);
+SQ.addEventListener('input',()=>{sAct=0;renderSearch();});
+SQ.addEventListener('keydown',e=>{const rows=[...SR.querySelectorAll('.srow')];
+  if(e.key==='ArrowDown'){e.preventDefault();sAct=Math.min(sAct+1,rows.length-1);renderSearch();}
+  else if(e.key==='ArrowUp'){e.preventDefault();sAct=Math.max(sAct-1,0);renderSearch();}
+  else if(e.key==='Enter'){e.preventDefault();rows[sAct]&&openResult(rows[sAct]);}
+  else if(e.key==='Escape'){closeSearch();SQ.blur();}});
+S.addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',closeSearch);
+$('#sclear').onclick=()=>{SQ.value='';sAct=0;renderSearch();SQ.focus();};
+$('#sAskBtn').onclick=()=>{SQ.focus();};
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();SQ.focus();}});
+// notes
+const vis=el=>!!(el&&el.offsetParent!==null&&el.getBoundingClientRect().width>0);
+function drawNotes(){}
+$('#detail').addEventListener('scroll',drawNotes);window.addEventListener('resize',drawNotes);
+document.fonts&&document.fonts.ready.then(drawNotes);
+setStep(1);
+</script>
+</body>
+</html>
