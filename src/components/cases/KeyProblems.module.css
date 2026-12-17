@@ -1,6 +1,6 @@
 .block {
   width: 100%;
-  padding: clamp(64px, 8vw, 120px) clamp(24px, 5vw, 80px);
+  padding: clamp(64px, 8vw, 120px) var(--page-gutter);
   background: var(--color-surface);
 }
 

@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   /* full width, same side margin as the page content */
-  padding: 12px clamp(24px, 5vw, 80px);
+  padding: 12px var(--page-gutter);
   height: 64px;
 }
 
@@ -166,7 +166,7 @@
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 809px) {
   .nav {
-    padding: 12px clamp(24px, 5vw, 80px);
+    padding: 12px var(--page-gutter);
   }
 
   .desktopLinks {

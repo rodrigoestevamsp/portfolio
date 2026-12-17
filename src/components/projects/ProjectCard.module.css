@@ -58,7 +58,7 @@
 
 .category,
 .year {
-  font-size: 12px;
+  font-size: var(--text-label);
   font-weight: var(--font-weight-med);
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
