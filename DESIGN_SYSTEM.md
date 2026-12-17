@@ -9,7 +9,7 @@ Sistema visual do portfolio. Tema escuro, tipografia grande e silenciosa, uma co
 | `design-tokens.json` | Os mesmos tokens no formato W3C Design Tokens, para importar no Figma (Tokens Studio ou variáveis). |
 | `src/lib/constants.ts` | Curvas e presets de animação usados pelo Framer Motion. |
 | `DESIGN_SYSTEM.md` | Este documento: o que cada token é e quando usar. |
-| [Figma: rodrigoestevam.co — Design System](https://www.figma.com/design/UAeMOgB0hTOpp3A2O25Oen) | Variáveis (Color, Dimension, Layout e Typography com modos Desktop/Mobile), 15 estilos de texto, sombra, página Foundations e componentes (Button, Link, Nav, Hero, Timeline Row, Footer). |
+| [Figma: rodrigoestevam.co — Design System](https://www.figma.com/design/UAeMOgB0hTOpp3A2O25Oen) | Variáveis (Color, Dimension, Layout e Typography com modos Desktop/Mobile), 15 estilos de texto, sombra, páginas Foundations e Image Map, e componentes (Button, Link, Nav, Hero, Timeline Row, Footer). |
 
 Mudou um token? Atualize o código, este documento, `bun run tokens` e a variável correspondente no Figma.
 
@@ -160,6 +160,49 @@ Padrões
 - **Nome no hero:** cada palavra sobe por trás de uma máscara (`clip-path`), 0.9s, 0.12s de atraso entre palavras.
 - **Hover do nome (splash):** distorção líquida em WebGL (`LiquidName`), só com mouse e sem `prefers-reduced-motion`.
 - **Hero dos cases:** imagem fixa, o conteúdo sobe por cima (cortina) e a imagem desce 7svh.
+
+---
+
+## Imagens
+
+Mapa de todas as imagens do site. Exporte **no tamanho exato** da tabela: o Next.js gera as versões menores (AVIF/WebP) sozinho. Fonte original do mapa: `03_portfolio/Portfolio Image Map.html`.
+
+### Proporções
+| Proporção | Tamanho de exportação | Onde |
+|---|---|---|
+| **3:2** | 1800 × 1200 | Thumbnail do card de projeto |
+| **16:9** | 3200 × 1800 | Hero do case, bloco full, fundo dos blocos overlay |
+| **4:3** | 1600 × 1200 | Card dos blocos overlay, blocos feature |
+| **3:4** | 1600 × 2133 | Blocos split (dois retratos lado a lado) |
+| **3:4** | 3024 × 4032 | Retrato do about / splash |
+
+### Por projeto
+Cada projeto tem 10 imagens em `public/images/projects/<slug>/`. Projetos: decathlon-brand-identity, decathlon-campaign, brand-project, geekie, reframe-pixelate, reframe-wood-shade, reframe-zoom-blur.
+
+| Arquivo | Página | Bloco | Posição | Tamanho |
+|---|---|---|---|---|
+| `thumbnail.png` | `/work` (grid) | project-card | imagem do card | 1800 × 1200 |
+| `hero.png` | `/work/<slug>` | hero | tela cheia (100svh, cover, parallax), q95 | 3200 × 1800 |
+| `overlay-bg.png` | `/work/<slug>` | overlay | fundo | 3200 × 1800 |
+| `overlay-card.png` | `/work/<slug>` | overlay | card na frente | 1600 × 1200 |
+| `split-left.png` | `/work/<slug>` | split | coluna esquerda | 1600 × 2133 |
+| `split-right.png` | `/work/<slug>` | split | coluna direita | 1600 × 2133 |
+| `feature.png` | `/work/<slug>` | feature | imagem à direita do texto | 1600 × 1200 |
+| `feature-reverse.png` | `/work/<slug>` | feature-reverse | imagem à esquerda do texto | 1600 × 1200 |
+| `overlay-reverse-bg.png` | `/work/<slug>` | overlay-reverse | fundo | 3200 × 1800 |
+| `overlay-reverse-card.png` | `/work/<slug>` | overlay-reverse | card na frente | 1600 × 1200 |
+
+### Páginas
+| Arquivo | Página | Posição | Tamanho |
+|---|---|---|---|
+| `public/images/rodrigoabout.jpg` | `/` (splash) e `/about` | retrato na coluna direita (52vw × altura da tela, cover), q95 | 3024 × 4032 |
+| `public/images/profile.jpg` | home do portfolio (branch `main`) | foto redonda de 120px que segue o cursor no nome | 716 × 754 |
+
+### Regras
+- **Recorte:** toda imagem usa `object-fit: cover`. Deixe o assunto principal no centro: o hero tela cheia e o retrato cortam as bordas conforme a tela.
+- **Mobile (até 809px):** os blocos **split** passam de 3:4 para **4:3**, então o retrato vertical perde topo e base. Mantenha o assunto no terço central.
+- **Formato:** PNG para gráficos e telas, JPG para fotos. Nunca envie menor que a tabela.
+- **Placeholder:** enquanto a imagem carrega, o fundo é `--color-surface`.
 
 ---
 
