@@ -1,5 +1,7 @@
 
 /* ─── Design Tokens ─────────────────────────────────────── */
+/* Source of truth for the design system. Documented in DESIGN_SYSTEM.md,
+   mirrored in design-tokens.json — keep all three in sync. */
 :root {
   /* Colors */
   --color-bg:           #141414;
@@ -9,7 +11,6 @@
   --color-text-muted:   rgba(236, 232, 223, 0.6);
   --color-overlay-sm:   rgba(236, 232, 223, 0.12);
   --color-nav-bg:       rgba(20, 20, 20, 0.9);
-  --shadow-float:       0 40px 100px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3);
   --color-white:        #ffffff;              /* text on photos and video */
   --color-scrim:        rgba(20, 20, 20, 0.88); /* bg at 88%, behind text on photos */
 
@@ -57,9 +58,11 @@
 
   /* Border radius */
   --radius-chip:    4px;
-  --radius-card:    8px;
   --radius-card-lg: 11px;
   --radius-button:  10px;
+
+  /* Elevation */
+  --shadow-float: 0 40px 100px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3); /* cards floating over photos */
 
   /* Layout */
   --page-gutter:       clamp(24px, 5vw, 80px); /* side margin of every section */

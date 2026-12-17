@@ -1,0 +1,244 @@
+{
+  "$description": "rodrigoestevam.co design tokens. Generated from src/app/globals.css — do not edit by hand; run `bun run tokens`. See DESIGN_SYSTEM.md.",
+  "color": {
+    "color-bg": {
+      "$type": "color",
+      "$value": "#141414"
+    },
+    "color-surface": {
+      "$type": "color",
+      "$value": "#1f1f1f"
+    },
+    "color-text": {
+      "$type": "color",
+      "$value": "#ece8df"
+    },
+    "color-text-warm": {
+      "$type": "color",
+      "$value": "#f6f4f0"
+    },
+    "color-text-muted": {
+      "$type": "color",
+      "$value": "rgba(236, 232, 223, 0.6)"
+    },
+    "color-overlay-sm": {
+      "$type": "color",
+      "$value": "rgba(236, 232, 223, 0.12)"
+    },
+    "color-nav-bg": {
+      "$type": "color",
+      "$value": "rgba(20, 20, 20, 0.9)"
+    },
+    "color-white": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "text on photos and video"
+    },
+    "color-scrim": {
+      "$type": "color",
+      "$value": "rgba(20, 20, 20, 0.88)",
+      "$description": "bg at 88%, behind text on photos"
+    }
+  },
+  "font-family": {
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "Inter"
+    },
+    "font-family-name": {
+      "$type": "fontFamily",
+      "$value": "Inter"
+    }
+  },
+  "font-weight": {
+    "font-weight-reg": {
+      "$type": "fontWeight",
+      "$value": 400
+    },
+    "font-weight-med": {
+      "$type": "fontWeight",
+      "$value": 500
+    },
+    "font-weight-sbd": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$description": "hero name"
+    },
+    "font-weight-bld": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$description": "Type scale"
+    }
+  },
+  "font-size": {
+    "text-display-xl": {
+      "$type": "dimension",
+      "$value": "clamp(56px, 13vw, 225px)"
+    },
+    "text-display-lg": {
+      "$type": "dimension",
+      "$value": "clamp(52px, 8vw, 104px)"
+    },
+    "text-heading-lg": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "text-body-lg": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "text-body-md": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "text-body-sm": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "text-caption": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "photo captions"
+    },
+    "text-meta": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$description": "copyright, fine print"
+    },
+    "text-label": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "card category / year"
+    }
+  },
+  "letter-spacing": {
+    "tracking-display": {
+      "$type": "dimension",
+      "$value": "-0.06em"
+    },
+    "tracking-tight": {
+      "$type": "dimension",
+      "$value": "-0.04em"
+    },
+    "tracking-normal": {
+      "$type": "dimension",
+      "$value": "-0.02em"
+    },
+    "tracking-tag": {
+      "$type": "dimension",
+      "$value": "-0.03em",
+      "$description": "Line height"
+    }
+  },
+  "line-height": {
+    "leading-display": {
+      "$type": "dimension",
+      "$value": "0.9em"
+    },
+    "leading-body": {
+      "$type": "dimension",
+      "$value": "1.2em",
+      "$description": "Spacing"
+    }
+  },
+  "spacing": {
+    "space-1": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "space-2": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "space-3": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "space-4": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "space-5": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "space-6": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "space-7": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "space-8": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "space-9": {
+      "$type": "dimension",
+      "$value": "60px"
+    },
+    "space-10": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$description": "Border radius"
+    }
+  },
+  "radius": {
+    "radius-chip": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "radius-card-lg": {
+      "$type": "dimension",
+      "$value": "11px"
+    },
+    "radius-button": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$description": "Elevation"
+    }
+  },
+  "shadow": {
+    "shadow-float": {
+      "$type": "shadow",
+      "$value": "0 40px 100px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3)",
+      "$description": "cards floating over photos"
+    }
+  },
+  "layout": {
+    "page-gutter": {
+      "$type": "dimension",
+      "$value": "clamp(24px, 5vw, 80px)",
+      "$description": "side margin of every section"
+    },
+    "container-content": {
+      "$type": "dimension",
+      "$value": "1660px"
+    },
+    "grid-gap": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Animation"
+    }
+  },
+  "motion": {
+    "ease-out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.25,
+        0.46,
+        0.45,
+        0.94
+      ]
+    },
+    "duration-fast": {
+      "$type": "duration",
+      "$value": "0.2s"
+    },
+    "duration-normal": {
+      "$type": "duration",
+      "$value": "0.4s"
+    }
+  }
+}
