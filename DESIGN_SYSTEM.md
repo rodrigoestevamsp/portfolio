@@ -9,8 +9,9 @@ Sistema visual do portfolio. Tema escuro, tipografia grande e silenciosa, uma co
 | `design-tokens.json` | Os mesmos tokens no formato W3C Design Tokens, para importar no Figma (Tokens Studio ou variáveis). |
 | `src/lib/constants.ts` | Curvas e presets de animação usados pelo Framer Motion. |
 | `DESIGN_SYSTEM.md` | Este documento: o que cada token é e quando usar. |
+| [Figma: rodrigoestevam.co — Design System](https://www.figma.com/design/UAeMOgB0hTOpp3A2O25Oen) | Variáveis (Color, Dimension, Layout e Typography com modos Desktop/Mobile), 15 estilos de texto, sombra, página Foundations e componentes (Button, Link, Nav, Hero, Timeline Row, Footer). |
 
-Mudou um token? Atualize os três primeiros juntos.
+Mudou um token? Atualize o código, este documento, `bun run tokens` e a variável correspondente no Figma.
 
 ---
 
