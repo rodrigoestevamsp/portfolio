@@ -52,6 +52,18 @@ export const projects: Project[] = [
         ],
       },
       {
+        layout: 'video-full',
+        label: 'the app',
+        text: 'from discovery to checkout, in one continuous flow.',
+        media: {
+          imageUrl:  '/videos/decathlon-brand-identity/phones-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/phones.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/phones-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon app: home, search and product pages on three phones',
+        },
+      },
+      {
         layout: 'overlay',
         label: 'in context',
         text: 'a brand system that performs at every scale.',

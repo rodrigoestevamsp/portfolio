@@ -1,0 +1,177 @@
+<!doctype html>
+<!--
+  Decathlon app — three phones mock (16:9, 2560x1440, 12s loop).
+  Rendered frame by frame by motion/render.mjs: the page exposes window.setTime(t)
+  and window.ready (a promise that resolves once every screen image is loaded).
+  Screens are 3x rasters of the Figma "Master App" frames, made by the .fig renderer.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg: #141414; --phone-scale: 1.5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2560px; height: 1440px; background: var(--bg); overflow: hidden; }
+  .stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 150px; }
+
+  /* Phone shell: 375x812 viewport, scaled */
+  .phone { width: calc(395px * var(--phone-scale)); height: calc(832px * var(--phone-scale)); position: relative; }
+  .phone > .scale { position: absolute; left: 0; top: 0; width: 395px; height: 832px; transform: scale(var(--phone-scale)); transform-origin: 0 0; }
+  .body { position: absolute; inset: 0; border-radius: 62px; background: linear-gradient(145deg, #3a3a3a, #161616 45%, #2b2b2b);
+          box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12), 0 40px 90px rgba(0,0,0,.55); }
+  .screen { position: absolute; left: 10px; top: 10px; width: 375px; height: 812px; border-radius: 52px; overflow: hidden; background: #fff; }
+  .island { position: absolute; left: 50%; top: 11px; width: 120px; height: 35px; margin-left: -60px; border-radius: 20px; background: #000; z-index: 20; }
+  .home-ind { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #111; z-index: 20; }
+
+  .layer { position: absolute; left: 0; top: 0; width: 375px; height: 812px; overflow: hidden; will-change: transform; background: #fff; }
+  .content { position: absolute; left: 0; top: 0; width: 375px; background-size: 375px auto; background-repeat: no-repeat; will-change: transform; }
+  .fixed { position: absolute; left: 0; width: 375px; background-size: 375px auto; background-repeat: no-repeat; z-index: 5; }
+
+  .status { position: absolute; left: 0; top: 0; width: 375px; height: 47px; z-index: 15; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 26px 0 44px; font: 600 16px/1 -apple-system, "SF Pro Text", "Inter", sans-serif; color: #111; letter-spacing: -.2px; }
+  .status svg { display: block; }
+  .status .icons { display: flex; gap: 6px; align-items: center; }
+
+  .tap { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; z-index: 12; pointer-events: none;
+         background: rgba(20,20,20,.18); box-shadow: 0 0 0 1.5px rgba(20,20,20,.12); opacity: 0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="p1"></div>
+  <div class="phone" id="p2"></div>
+  <div class="phone" id="p3"></div>
+</div>
+
+<template id="phone-tpl">
+  <div class="scale">
+    <div class="body"></div>
+    <div class="screen">
+      <div class="status">
+        <span>9:41</span>
+        <span class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7A5.1 5.1 0 0 1 8 5.6Zm0 3.4c.5 0 1 .2 1.3.5L8 10.8 6.7 9.5c.3-.3.8-.5 1.3-.5Z" fill="#111"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#111" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#111"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="#111" fill-opacity=".45"/></svg>
+        </span>
+      </div>
+      <div class="layers"></div>
+      <div class="tap"></div>
+    </div>
+    <div class="island"></div>
+    <div class="home-ind"></div>
+  </div>
+</template>
+
+<script>
+/* ── Screens (CSS px, 375 wide). navY/navH = sticky bottom bar cropped from the same raster ── */
+const SCREENS = {
+  home:    { src: 'screens/2684-8036.png', h: 4377, navY: 4310, navH: 67, statusBg: '#ffffff' },
+  explore: { src: 'screens/3041-1502.png', h: 1566, navY: 1499, navH: 67, statusBg: '#ffffff' },
+  search:  { src: 'screens/3041-2405.png', h: 812,  navY: null,           statusBg: '#ffffff' },
+  plp:     { src: 'screens/3042-1993.png', h: 3383, navY: 3316, navH: 67, statusBg: '#f5f5f5' },
+  pdp:     { src: 'screens/5250-7160.png', h: 3877, navY: 3802, navH: 75, statusBg: '#ffffff' },
+}
+const DURATION = 12
+
+/* ── Easing ── */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2          // cubic in-out
+const out   = x => 1 - Math.pow(1 - x, 4)                                              // quart out (scroll fling)
+const seg   = (t, a, b, ease = inOut) => ease(clamp((t - a) / (b - a)))
+/* keyframes: [[time, value], ...] eased segment by segment */
+const track = (t, keys, ease = inOut) => {
+  if (t <= keys[0][0]) return keys[0][1]
+  for (let i = 1; i < keys.length; i++) {
+    const [t0, v0] = keys[i - 1], [t1, v1] = keys[i]
+    if (t <= t1) return v0 + (v1 - v0) * ease(clamp((t - t0) / (t1 - t0)))
+  }
+  return keys[keys.length - 1][1]
+}
+
+/* ── Build phones ── */
+const tpl = document.getElementById('phone-tpl')
+function makePhone(id, screenKeys) {
+  const root = document.getElementById(id)
+  root.appendChild(tpl.content.cloneNode(true))
+  const layersEl = root.querySelector('.layers')
+  const layers = {}
+  for (const k of screenKeys) {
+    const s = SCREENS[k]
+    const layer = document.createElement('div'); layer.className = 'layer'
+    const content = document.createElement('div'); content.className = 'content'
+    content.style.height = s.h + 'px'; content.style.backgroundImage = `url(${s.src})`
+    layer.appendChild(content)
+    let nav = null
+    if (s.navY != null) {
+      nav = document.createElement('div'); nav.className = 'fixed'
+      nav.style.top = (812 - s.navH) + 'px'; nav.style.height = s.navH + 'px'
+      nav.style.backgroundImage = `url(${s.src})`; nav.style.backgroundPosition = `0 ${-s.navY}px`
+      layer.appendChild(nav)
+    }
+    layersEl.appendChild(layer)
+    layers[k] = { layer, content, s }
+  }
+  return { root, layers, status: root.querySelector('.status'), tap: root.querySelector('.tap') }
+}
+const P1 = makePhone('p1', ['home'])
+const P2 = makePhone('p2', ['explore', 'search', 'plp'])
+const P3 = makePhone('p3', ['pdp'])
+
+function scrollTo(L, y) {
+  // content scrolls under the sticky bars; never past the nav bar crop
+  const max = (L.s.navY ?? L.s.h) - (812 - (L.s.navY != null ? L.s.navH : 0))
+  L.content.style.transform = `translate3d(0, ${-clamp(y, 0, max)}px, 0)`
+}
+function show(L, x = 0, opacity = 1, z = 1, y = 0) {
+  L.layer.style.transform = `translate3d(${x}px, ${y}px, 0)`
+  L.layer.style.opacity = opacity
+  L.layer.style.zIndex = z
+  L.layer.style.display = opacity <= 0 ? 'none' : 'block'
+}
+function tap(P, t, at, x, y) {
+  const p = clamp((t - at) / .5)
+  if (p <= 0 || p >= 1) { P.tap.style.opacity = 0; return }
+  P.tap.style.left = x + 'px'; P.tap.style.top = y + 'px'
+  P.tap.style.opacity = (p < .25 ? p / .25 : 1 - (p - .25) / .75) * 1
+  P.tap.style.transform = `scale(${.55 + .75 * out(p)})`
+}
+
+/* ── Timeline ── */
+function setTime(t) {
+  t = ((t % DURATION) + DURATION) % DURATION
+
+  /* Phone 1 — Home: two flings down, pause, back to top */
+  scrollTo(P1.layers.home, track(t, [[0, 0], [1.0, 0], [2.4, 470], [3.6, 470], [5.2, 1060], [7.6, 1060], [9.6, 0], [12, 0]]))
+  P1.status.style.background = SCREENS.home.statusBg
+
+  /* Phone 2 — Explorar → busca → lista de produtos → volta */
+  const E = P2.layers.explore, S = P2.layers.search, L = P2.layers.plp
+  scrollTo(E, track(t, [[0, 0], [0.6, 0], [1.6, 160], [2.2, 160], [2.8, 0], [12, 0]]))
+  tap(P2, t, 3.0, 190, 140)                                   // search field
+  const searchIn  = seg(t, 3.25, 3.5, out)                    // search sheet: quick fade + rise
+  const plpIn     = seg(t, 4.9, 5.45)                         // push PLP from the right
+  tap(P2, t, 4.6, 150, 196)                                   // first suggestion
+  const plpOut    = seg(t, 9.9, 10.5)                         // pop back to Explorar
+  scrollTo(S, 0)
+  scrollTo(L, track(t, [[0, 0], [5.8, 0], [7.0, 780], [7.9, 780], [8.9, 1520], [12, 1520]], out))
+  tap(P2, t, 9.6, 30, 79)                                     // back / close
+  show(E, plpIn > 0 && plpOut < 1 ? -110 * plpIn * (1 - plpOut) : 0, 1, 1)
+  show(S, plpIn > 0 && plpOut < 1 ? -110 * plpIn : 0, plpOut >= 1 ? 0 : searchIn * (1 - plpOut), 2, 28 * (1 - searchIn))
+  show(L, 375 * (1 - plpIn) + 375 * plpOut, plpIn > 0 && plpOut < 1 ? 1 : 0, 3)
+  P2.status.style.background = plpIn > .5 && plpOut < .5 ? SCREENS.plp.statusBg : '#ffffff'
+
+  /* Phone 3 — PDP: gallery → info → selectors → back up */
+  scrollTo(P3.layers.pdp, track(t, [[0, 0], [1.8, 0], [3.2, 640], [4.6, 640], [6.2, 1380], [7.4, 1380], [7.9, 1380], [10.4, 0], [12, 0]]))
+  tap(P3, t, 6.9, 187, 1695 - 1380)                           // "Adicionar ao carrinho"
+  P3.status.style.background = SCREENS.pdp.statusBg
+}
+window.setTime = setTime
+window.DURATION = DURATION
+window.ready = Promise.all(Object.values(SCREENS).map(s => new Promise(r => { const i = new Image(); i.onload = r; i.src = s.src }))).then(() => setTime(0))
+
+/* Live preview when opened directly: ?play */
+if (location.search.includes('play')) { const t0 = performance.now(); const loop = () => { setTime((performance.now() - t0) / 1000); requestAnimationFrame(loop) }; window.ready.then(loop) }
+</script>
+</body>
+</html>

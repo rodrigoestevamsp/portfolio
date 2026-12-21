@@ -36,3 +36,6 @@ export const STAGGER_ITEM = {
     transition: { duration: 0.7, ease: EASE_OUT },
   },
 }
+
+/** Quart in-out: slow start, fast middle, soft landing. Used by MaskReveal (media wipes). */
+export const EASE_MASK = [0.76, 0, 0.24, 1] as const

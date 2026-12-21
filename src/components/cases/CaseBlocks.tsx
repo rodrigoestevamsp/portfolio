@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import MediaRenderer from '@/components/media/MediaRenderer'
+import MaskReveal from '@/components/motion/MaskReveal'
 import KeyProblems from '@/components/cases/KeyProblems'
 import Results from '@/components/cases/Results'
 import type { CaseBlock, CaseBlockMedia } from '@/types/project'
@@ -33,6 +34,7 @@ function MediaSlot({ media, className }: { media: CaseBlockMedia; className?: st
         imageUrl={media.imageUrl}
         mediaUrl={media.mediaUrl}
         mediaType={media.type}
+        mobileUrl={media.mobileUrl}
         alt={media.alt ?? ''}
         sizes="(max-width: 809px) 100vw, 70vw"
       />
@@ -119,6 +121,34 @@ export default function CaseBlocks({ blocks }: CaseBlocksProps) {
                   {block.media && <MediaSlot media={block.media} className={styles.fullSlot} />}
                 </div>
               </FadeUp>
+            )
+
+          case 'video-full':
+            return (
+              <section key={i} className={styles.videoFull}>
+                {(block.label || block.text) && (
+                  <FadeUp>
+                    <div className={styles.videoFullText}>
+                      {block.label && <p className={styles.textLabel}>{block.label}</p>}
+                      {block.text  && <p className={styles.videoFullTitle}>{block.text}</p>}
+                    </div>
+                  </FadeUp>
+                )}
+                {block.media && (
+                  <div className={styles.videoFullMedia}>
+                    <MaskReveal>
+                      <MediaRenderer
+                        imageUrl={block.media.imageUrl}
+                        mediaUrl={block.media.mediaUrl}
+                        mediaType={block.media.type}
+                        mobileUrl={block.media.mobileUrl}
+                        alt={block.media.alt ?? ''}
+                        sizes="100vw"
+                      />
+                    </MaskReveal>
+                  </div>
+                )}
+              </section>
             )
 
           case 'split':

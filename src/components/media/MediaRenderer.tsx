@@ -2,11 +2,13 @@
 
 import Image from 'next/image'
 import { ProjectMediaType } from '@/types/project'
+import VideoLoop from './VideoLoop'
 
 interface MediaRendererProps {
   imageUrl: string
   mediaUrl?: string
   mediaType?: ProjectMediaType
+  mobileUrl?: string
   alt: string
   sizes?: string
   priority?: boolean
@@ -25,6 +27,7 @@ export default function MediaRenderer({
   imageUrl,
   mediaUrl,
   mediaType,
+  mobileUrl,
   alt,
   sizes,
   priority,
@@ -45,15 +48,13 @@ export default function MediaRenderer({
 
   if (mediaType === 'video' && mediaUrl) {
     return (
-      <video
+      <VideoLoop
         src={mediaUrl}
+        mobileSrc={mobileUrl}
         poster={imageUrl}
-        autoPlay
-        loop
-        muted
-        playsInline
+        alt={alt}
+        sizes={sizes}
         className={className}
-        style={FILL_STYLE}
       />
     )
   }

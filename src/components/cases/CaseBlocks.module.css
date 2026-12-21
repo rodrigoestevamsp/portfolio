@@ -250,3 +250,43 @@
     right: clamp(12px, 4vw, 24px);
   }
 }
+
+/* ── Video full: full-width media with mask reveal ────────── */
+.videoFull {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 48px);
+  padding: 0 var(--page-gutter);
+}
+
+.videoFullText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 920px;
+}
+
+.videoFullTitle {
+  font-size: clamp(28px, 4vw, 64px);
+  font-weight: var(--font-weight-bld);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--color-text);
+  text-transform: lowercase;
+  max-width: 22ch;
+}
+
+.videoFullMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 2 * var(--page-gutter));
+  border-radius: var(--radius-card-lg);
+  overflow: hidden;
+}
+
+@media (max-width: 809px) {
+  .videoFullMedia {
+    max-height: none;
+  }
+}
