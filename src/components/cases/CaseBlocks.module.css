@@ -280,13 +280,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: calc(100vh - 2 * var(--page-gutter));
   border-radius: var(--radius-card-lg);
   overflow: hidden;
 }
 
-@media (max-width: 809px) {
-  .videoFullMedia {
-    max-height: none;
-  }
-}
