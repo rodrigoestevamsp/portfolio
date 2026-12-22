@@ -68,6 +68,7 @@ function OverlayBlock({ block, reverse = false }: { block: CaseBlock; reverse?: 
               imageUrl={block.media.imageUrl}
               mediaUrl={block.media.mediaUrl}
               mediaType={block.media.type}
+              mobileUrl={block.media.mobileUrl}
               alt={block.media.alt ?? ''}
               sizes="100vw"
             />
@@ -95,6 +96,7 @@ function OverlayBlock({ block, reverse = false }: { block: CaseBlock; reverse?: 
               imageUrl={block.media2.imageUrl}
               mediaUrl={block.media2.mediaUrl}
               mediaType={block.media2.type}
+              mobileUrl={block.media2.mobileUrl}
               alt={block.media2.alt ?? ''}
               sizes="(max-width: 809px) 90vw, 40vw"
             />

@@ -343,3 +343,21 @@
     margin-bottom: 12px;
   }
 }
+
+/* ── Overlay on small screens: text on top, still card below, so they never collide ─ */
+@media (max-width: 809px) {
+  .overlayBlock {
+    height: calc(clamp(320px, 60vw, 500px) + 110px);
+  }
+
+  .overlayTextBox,
+  .overlayTextBoxRight {
+    top: clamp(24px, 6vw, 40px);
+    bottom: auto;
+  }
+
+  .overlayCard,
+  .overlayCardLeft {
+    transform: none !important; /* overrides the scroll parallax */
+  }
+}

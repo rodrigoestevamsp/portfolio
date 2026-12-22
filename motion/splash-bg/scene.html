@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Giant Decathlon symbol drawing itself, blue on blue (2560x1440, 10s loop), rendered by motion/render.mjs. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; background: #3643ba; } svg { display: block; }</style>
+</head>
+<body>
+<svg id="s" width="2560" height="1440" viewBox="0 0 2560 1440"></svg>
+<script src="../splash/splash.js"></script>
+<script>
+const SIZE = { w: 2560, h: 1440 }, DURATION = 10, POSTER = 5
+const svg = document.getElementById('s')
+function setTime(t) {
+  t = ((t % DURATION) + DURATION) % DURATION
+  const f = (t - .3) * 10                                               // 2.5x slower than the original
+  if (f < 0) { svg.innerHTML = ''; return }
+  const fade = 1 - clamp01((t - 9.2) / .6)
+  const zoom = curve(RING.scale, Math.min(f, 15)) * (1 + .05 * clamp01(t / DURATION)) * 50
+  svg.innerHTML = `<path fill="#4a58d2" opacity="${fade}" transform="translate(1330 690) scale(${zoom}) translate(-16.592 -14)" d="${symbolAt(f)}"/>`
+}
+Object.assign(window, { SIZE, DURATION, POSTER, setTime })
+window.ready = Promise.resolve().then(() => setTime(0))
+</script>
+</body>
+</html>

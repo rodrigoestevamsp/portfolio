@@ -86,8 +86,20 @@ export const projects: Project[] = [
         layout: 'overlay',
         label: 'in context',
         text: 'a brand system that performs at every scale.',
-        media:  { imageUrl: '/images/projects/decathlon-brand-identity/overlay-bg.png',   alt: 'context background' },
-        media2: { imageUrl: '/images/projects/decathlon-brand-identity/overlay-card.png', alt: 'detail overlay' },
+        media: {
+          imageUrl:  '/videos/decathlon-brand-identity/splash-bg-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/splash-bg.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/splash-bg-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon symbol drawn in blue on blue',
+        },
+        media2: {
+          imageUrl:  '/videos/decathlon-brand-identity/splash-phone-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/splash-phone.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/splash-phone-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon app opening with the animated logo on a phone',
+        },
       },
       {
         layout: 'split',

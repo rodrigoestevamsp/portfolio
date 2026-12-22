@@ -29,6 +29,7 @@ const size = (await ev('window.SIZE')) || { w: 2560, h: 1440 }
 await send('Emulation.setDeviceMetricsOverride', { width: size.w, height: size.h, deviceScaleFactor: 1, mobile: false })
 const seconds = +(secArg || await ev('window.DURATION'))
 const total = Math.round(seconds * fps)
+const posterAt = await ev('window.POSTER')                            // seconds; default: first frame
 console.log(`rendering ${total} frames @ ${fps}fps`)
 for (let f = 0; f < total; f++) {
   await ev(`setTime(${f / fps})`)
@@ -45,5 +46,6 @@ const input = ['-framerate', String(fps), '-i', `${frames}/%05d.png`]
 const h264 = ['-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an']
 ff(...input, ...h264, '-crf', '22', '-tune', 'animation', `${outBase}.mp4`)
 ff(...input, '-vf', `scale=${Math.round(size.w / 2 / 2) * 2}:-2:flags=lanczos`, ...h264, '-crf', '24', `${outBase}-mobile.mp4`)
-ff('-i', `${frames}/00000.png`, '-q:v', '3', `${outBase}-poster.jpg`)
+const poster = Math.round((posterAt || 0) * fps)
+ff('-i', `${frames}/${String(poster).padStart(5, '0')}.png`, '-q:v', '3', `${outBase}-poster.jpg`)
 console.log('done', outBase)
