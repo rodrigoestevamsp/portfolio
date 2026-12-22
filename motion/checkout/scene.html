@@ -64,7 +64,7 @@
   <div class="touch"></div></div><div class="island" style="top:21px"></div></div>
 
 <script>
-const SIZE = { w: 2000, h: 1500 }, STEP = 3.5, DURATION = STEP * 4, POSTER = 5.2, HOLD = 2.55, GAP = 720, SCALE = 1.62
+const SIZE = { w: 2000, h: 1500 }, STEP = 3.5, DURATION = STEP * 4, POSTER = 5.2, HOLD = 2.55, GAP = 630, SCALE = 1.32   // three whole phones, ~143px between them and to the edges
 const $ = id => document.getElementById(id)
 document.querySelectorAll('.status').forEach(s => s.append($('st').content.cloneNode(true)))
 const phones = [...document.querySelectorAll('.phone')], q = (i, s) => phones[i].querySelector(s)
@@ -80,7 +80,7 @@ function setTime(t) {
   phones.forEach((el, i) => {
     let d = i - at; d = ((d + 2) % 4 + 4) % 4 - 2                       // position on the loop, 0 = centred
     const a = Math.abs(d), s = SCALE * (1 - .13 * Math.min(a, 1.4))
-    el.style.transform = `translate(${d * GAP}px, ${26 * Math.min(a, 1.4)}px) scale(${s})`
+    el.style.transform = `translate(${d * GAP + Math.sign(d) * Math.max(0, a - 1) * 140}px, ${26 * Math.min(a, 1.4)}px) scale(${s})`
     el.style.zIndex = 10 - Math.round(a * 4); el.style.visibility = a > 1.95 ? 'hidden' : ''
 
     let u = t - i * STEP; u = ((u + DURATION / 2) % DURATION + DURATION) % DURATION - DURATION / 2   // time since centred
