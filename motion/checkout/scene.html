@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  The app checkout as a loop of phones (4:3, 2000x1500, 14s), rendered by motion/render.mjs:
+  cart -> delivery -> payment (and "Finalizando sua compra") -> order placed -> cart again.
+  Screens are 3x rasters of the Figma file "APP _ Finalizacao de compra", page Master App, frames
+  7830:7976, 5232:31975, 5147:22231, 4701:2415 and 4701:1718. Edited: personal data and the unavailable
+  product removed, product names and photos matched in the delivery list.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2000px; height: 1500px; overflow: hidden; background: #3643ba; }
+  #glow { position: absolute; inset: 0; background: radial-gradient(1100px 900px at 50% 48%, #5a68e0 0%, rgba(90,104,224,0) 100%); }
+  .phone { position: absolute; left: 1000px; top: 750px; width: 395px; height: 832px; margin: -416px 0 0 -197.5px; border-radius: 62px; will-change: transform;
+           background: linear-gradient(145deg, #3a3a3a, #161616 45%, #2b2b2b); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16), 0 34px 70px rgba(10,14,60,.45); }
+  .screen { position: absolute; left: 10px; top: 10px; width: 375px; height: 812px; border-radius: 52px; overflow: hidden; background: #fff; }
+  .screen img { position: absolute; left: 0; width: 375px; display: block; }
+  .page { position: absolute; left: 0; top: 0; width: 375px; will-change: transform; }
+  .head { position: absolute; left: 0; top: 0; width: 375px; height: 103px; overflow: hidden; }
+  .bar { bottom: 0; }
+  .status { position: absolute; inset: 0 0 auto; height: 47px; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0 46px; font: 600 16px/1 -apple-system, "SF Pro Text", "Inter", sans-serif; color: #fff; background: #3643ba; }
+  .status.dark { color: #111; background: #fff; }
+  .status span { display: flex; gap: 6px; align-items: center; }
+  .island { position: absolute; left: 50%; top: 11px; width: 120px; height: 35px; margin-left: -60px; border-radius: 20px; background: #000; }
+  .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255,255,255,.82); box-shadow: 0 2px 12px rgba(0,0,0,.28), 0 0 0 .5px rgba(0,0,0,.12); opacity: 0; }
+  #track { position: absolute; left: 272px; top: 208px; width: 59px; height: 32px; border-radius: 16px; background: #3643ba; }
+  #knobBg { position: absolute; left: 270px; top: 206px; width: 63px; height: 36px; background: #fff; }
+  #knob { position: absolute; left: 276px; top: 211.5px; width: 25px; height: 25px; border-radius: 50%; }
+  #row { position: absolute; left: 20px; top: 414px; width: 335px; height: 82px; background: #3643ba; mix-blend-mode: multiply; opacity: 0; }
+  .loading { position: absolute; inset: 0; background: #fff; }
+  .loading img { top: 413px; }
+  #done { position: absolute; left: 127.5px; top: 320px; } #disc { transform: rotate(-90deg); transform-origin: 60px 60px; }
+  #ring { position: absolute; left: 165.5px; top: 351px; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<template id="st"><span>9:41</span><span>
+  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7A5.1 5.1 0 0 1 8 5.6Zm0 3.4c.5 0 1 .2 1.3.5L8 10.8 6.7 9.5c.3-.3.8-.5 1.3-.5Z" fill="currentColor"/></svg>
+  <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" stroke-opacity=".5" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></template>
+
+<div class="phone"><div class="screen">
+  <div class="page"><img src="cart.png"></div><div class="head"><img src="cart.png"></div><img class="bar" src="cart-bar.png">
+  <div class="status dark"></div><div class="touch"></div></div><div class="island" style="top:21px"></div></div>
+
+<div class="phone"><div class="screen">
+  <div class="page"><img src="delivery.png"></div><div class="head"><img src="delivery.png"></div><img class="bar" src="delivery-bar.png">
+  <div class="status"></div><div class="touch"></div></div><div class="island" style="top:21px"></div></div>
+
+<div class="phone"><div class="screen">
+  <div class="page"><img src="payment.png"><div id="knobBg"></div><div id="track"></div><div id="knob"></div><div id="row"></div></div><img class="bar" src="payment-bar.png">
+  <div class="status"></div>
+  <div class="loading" id="wait"><img src="loading-text.png"><svg id="ring" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#e3e4f6" stroke-width="4"/><circle id="spin" cx="22" cy="22" r="18" fill="none" stroke="#3643ba" stroke-width="4" stroke-linecap="round" stroke-dasharray="32 82"/></svg><div class="status dark"></div></div>
+  <div class="touch"></div></div><div class="island" style="top:21px"></div></div>
+
+<div class="phone"><div class="screen">
+  <div class="loading" style="background:#3643ba"><div class="status"></div>
+    <svg id="done" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle id="disc" cx="60" cy="60" r="52" stroke-dasharray="327"/><path id="check" d="M38 62l15 15 30-32" stroke-dasharray="66"/></svg></div>
+  <div class="page" id="ok" style="height:812px;background:#fff"><img src="success.png"><img class="bar" src="success-bar.png"><div class="status"></div></div>
+  <div class="touch"></div></div><div class="island" style="top:21px"></div></div>
+
+<script>
+const SIZE = { w: 2000, h: 1500 }, STEP = 3.5, DURATION = STEP * 4, POSTER = 5.2, HOLD = 2.55, GAP = 720, SCALE = 1.62
+const $ = id => document.getElementById(id)
+document.querySelectorAll('.status').forEach(s => s.append($('st').content.cloneNode(true)))
+const phones = [...document.querySelectorAll('.phone')], q = (i, s) => phones[i].querySelector(s)
+const clamp = x => Math.min(1, Math.max(0, x)), mix = (a, b, k) => a + (b - a) * k
+const inOut = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, out = x => 1 - (1 - x) ** 4
+const seg = (t, a, b, e = inOut) => e(clamp((t - a) / (b - a)))
+/* finger per phone: [time since the phone is centred, x, y, dragY] */
+const TAPS = [[[.35, 187, 520, -170], [2.0, 266, 689, 0]], [[.35, 187, 560, -190], [2.0, 266, 756, 0]], [[.35, 302, 224, 0], [1.15, 187, 455, 0]], []]
+
+function setTime(t) {
+  t = ((t % DURATION) + DURATION) % DURATION
+  const k = Math.floor(t / STEP), at = k + inOut(clamp((t - k * STEP - HOLD) / (STEP - HOLD)))
+  phones.forEach((el, i) => {
+    let d = i - at; d = ((d + 2) % 4 + 4) % 4 - 2                       // position on the loop, 0 = centred
+    const a = Math.abs(d), s = SCALE * (1 - .13 * Math.min(a, 1.4))
+    el.style.transform = `translate(${d * GAP}px, ${26 * Math.min(a, 1.4)}px) scale(${s})`
+    el.style.zIndex = 10 - Math.round(a * 4); el.style.visibility = a > 1.95 ? 'hidden' : ''
+
+    let u = t - i * STEP; u = ((u + DURATION / 2) % DURATION + DURATION) % DURATION - DURATION / 2   // time since centred
+    if (i === 0) q(0, '.page').style.transform = `translateY(${-331 * seg(u, .5, 1.5, out)}px)`
+    if (i === 1) q(1, '.page').style.transform = `translateY(${-262 * seg(u, .5, 1.5, out)}px)`
+    if (i === 2) {
+      const on = seg(u, .45, .75)
+      $('track').style.cssText = `background:rgb(${mix(255, 54, on)},${mix(255, 67, on)},${mix(255, 186, on)});box-shadow:inset 0 0 0 ${2 * (1 - on)}px #dcdcdc`
+      $('knob').style.cssText = `transform:translateX(${26 * on}px);background:rgb(${mix(140, 255, on)},${mix(140, 255, on)},${mix(140, 255, on)})`
+      $('row').style.opacity = .14 * Math.sin(Math.PI * clamp((u - 1.2) / .45))
+      $('wait').style.transform = `translateX(${(1 - seg(u, 1.5, 1.95, out)) * 376}px)`
+      $('spin').setAttribute('transform', `rotate(${u * 420} 22 22)`)
+    }
+    if (i === 3) {
+      $('disc').style.strokeDashoffset = 327 * (1 - seg(u, -.75, -.1)); $('check').style.strokeDashoffset = 66.5 * (1 - seg(u, -.2, .15))
+      $('done').style.opacity = u < -.75 ? 0 : 1
+      $('ok').style.clipPath = `circle(${seg(u, .4, 1.15) * 930}px at 187px 380px)`
+    }
+
+    const tap = TAPS[i].find(([a]) => u >= a - .15 && u <= a + .6), f = q(i, '.touch')
+    if (!tap) { f.style.opacity = 0; return }
+    const p = u - tap[0] + .15, m = inOut(clamp((p - .15) / .4))
+    f.style.opacity = clamp(p / .12) * (1 - clamp((p - .5) / .25))
+    f.style.transform = `translate(${tap[1]}px, ${tap[2] + tap[3] * m}px) scale(${1.25 - .25 * clamp(p / .15)})`
+  })
+}
+Object.assign(window, { SIZE, DURATION, POSTER, setTime })
+window.ready = Promise.all([...document.images].map(i => i.decode())).then(() => setTime(0))
+</script>
+</body>
+</html>

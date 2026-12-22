@@ -128,7 +128,13 @@ export const projects: Project[] = [
         layout: 'feature-reverse',
         label: 'applications',
         text: 'from digital touchpoints to physical spaces — consistency at every scale.',
-        media: { imageUrl: '/images/projects/decathlon-brand-identity/feature-reverse.png', alt: 'brand applications' },
+        media: {
+          imageUrl:  '/videos/decathlon-brand-identity/checkout-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/checkout.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/checkout-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon app checkout on phones: cart, delivery, payment and order confirmation',
+        },
       },
       {
         layout: 'overlay-reverse',
