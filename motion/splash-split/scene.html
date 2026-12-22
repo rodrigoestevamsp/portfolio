@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Decathlon splash logo, white on brand blue, no phone (3:4, 1440x1920, 6s loop), rendered by motion/render.mjs. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>html, body { margin: 0; width: 1440px; height: 1920px; overflow: hidden; background: #3643ba; } svg { display: block; }</style>
+</head>
+<body>
+<svg id="s" width="1440" height="1920" viewBox="0 0 1440 1920"></svg>
+<script src="../splash/splash.js"></script>
+<script>
+const SIZE = { w: 1440, h: 1920 }, DURATION = 6, POSTER = 3
+const svg = document.getElementById('s')
+function setTime(t) {
+  t = ((t % DURATION) + DURATION) % DURATION
+  const f = (t - .2) * 25, fade = 1 - clamp01((t - 5.5) / .35)          // short pause, original timing, hold, fade
+  svg.innerHTML = f < 0 || !fade ? '' : `<g opacity="${fade}" transform="translate(720 960) scale(1.6)">${lockup(f)}</g>`
+}
+Object.assign(window, { SIZE, DURATION, POSTER, setTime })
+window.ready = Promise.resolve().then(() => setTime(0))
+</script>
+</body>
+</html>

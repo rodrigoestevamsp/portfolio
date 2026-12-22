@@ -100,8 +100,17 @@ export const projects: Project[] = [
       },
       {
         layout: 'split',
-        media:  { imageUrl: '/images/projects/decathlon-brand-identity/split-left.png',  alt: 'brand detail' },
-        media2: { imageUrl: '/images/projects/decathlon-brand-identity/split-right.png', alt: 'campaign application' },
+        media: {
+          imageUrl:  '/videos/decathlon-brand-identity/splash-split-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/splash-split.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/splash-split-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon logo drawing itself in white on brand blue',
+        },
+        media2: {
+          imageUrl: '/images/projects/decathlon-brand-identity/split-runners.jpg',
+          alt: 'Two trail runners climbing a rocky slope in golden light',
+        },
       },
       {
         layout: 'feature',

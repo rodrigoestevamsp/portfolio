@@ -43,9 +43,11 @@ await fetch(`http://127.0.0.1:9333/json/close/${tab.id}`)
 
 const ff = (...a) => { const p = Bun.spawnSync(['ffmpeg', '-y', '-loglevel', 'error', ...a]); if (p.exitCode) throw new Error(p.stderr.toString()) }
 const input = ['-framerate', String(fps), '-i', `${frames}/%05d.png`]
-const h264 = ['-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an']
-ff(...input, ...h264, '-crf', '22', '-tune', 'animation', `${outBase}.mp4`)
-ff(...input, '-vf', `scale=${Math.round(size.w / 2 / 2) * 2}:-2:flags=lanczos`, ...h264, '-crf', '24', `${outBase}-mobile.mp4`)
+// BT.709 matrix with the sRGB curve, and say so in the file: untagged video shows the wrong colours in browsers
+const bt709 = 'scale=out_color_matrix=bt709:out_range=tv'
+const h264 = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an']
+ff(...input, '-vf', bt709, ...h264, '-crf', '22', '-tune', 'animation', `${outBase}.mp4`)
+ff(...input, '-vf', `scale=${Math.round(size.w / 2 / 2) * 2}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv`, ...h264, '-crf', '24', `${outBase}-mobile.mp4`)
 const poster = Math.round((posterAt || 0) * fps)
 ff('-i', `${frames}/${String(poster).padStart(5, '0')}.png`, '-q:v', '3', `${outBase}-poster.jpg`)
 console.log('done', outBase)
