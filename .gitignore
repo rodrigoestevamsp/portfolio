@@ -42,3 +42,5 @@ next-env.d.ts
 
 # motion render frames
 /motion/build
+# unused photo options for the desk scene (the chosen one is motion/desk/photo.jpg)
+/motion/desk/photos

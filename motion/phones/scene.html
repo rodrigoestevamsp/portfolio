@@ -131,7 +131,7 @@ function show(L, x = 0, opacity = 1, z = 1, y = 0) {
 }
 function tap(P, t, at, x, y) {
   const p = clamp((t - at) / .5)
-  if (p <= 0 || p >= 1) { P.tap.style.opacity = 0; return }
+  if (p <= 0 || p >= 1) return                                // setTime clears every tap first
   P.tap.style.left = x + 'px'; P.tap.style.top = y + 'px'
   P.tap.style.opacity = (p < .25 ? p / .25 : 1 - (p - .25) / .75) * 1
   P.tap.style.transform = `scale(${.55 + .75 * out(p)})`
@@ -140,6 +140,7 @@ function tap(P, t, at, x, y) {
 /* ── Timeline ── */
 function setTime(t) {
   t = ((t % DURATION) + DURATION) % DURATION
+  for (const P of [P1, P2, P3]) P.tap.style.opacity = 0
 
   /* Phone 1 — Home: two flings down, pause, back to top */
   scrollTo(P1.layers.home, track(t, [[0, 0], [1.0, 0], [2.4, 470], [3.6, 470], [5.2, 1060], [7.6, 1060], [9.6, 0], [12, 0]]))

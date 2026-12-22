@@ -284,3 +284,62 @@
   overflow: hidden;
 }
 
+
+/* ── Video duo: text over a small video, next to a large one ─ */
+.videoDuo,
+.videoDuoReverse {
+  display: grid;
+  grid-template-columns: 0.31fr 0.69fr;
+  grid-template-areas: 'text large' 'small large';
+  grid-template-rows: 1fr auto;
+  gap: clamp(16px, 1.7vw, 24px);
+  padding: 0 var(--page-gutter);
+}
+
+.videoDuoReverse {
+  grid-template-columns: 0.69fr 0.31fr;
+  grid-template-areas: 'large text' 'large small';
+}
+
+.videoDuoText {
+  grid-area: text;
+}
+
+.videoDuoBody {
+  margin-top: 20px;
+  font-size: clamp(18px, 1.7vw, 28px);
+  font-weight: var(--font-weight-med);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.videoDuoSmall,
+.videoDuoLarge {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card-lg);
+}
+
+.videoDuoSmall {
+  grid-area: small;
+  aspect-ratio: 3 / 4;
+}
+
+.videoDuoLarge {
+  grid-area: large;
+  aspect-ratio: 1440 / 1488;
+}
+
+@media (max-width: 809px) {
+  .videoDuo,
+  .videoDuoReverse {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'text' 'large' 'small';
+    grid-template-rows: none;
+  }
+
+  .videoDuoText {
+    margin-bottom: 12px;
+  }
+}

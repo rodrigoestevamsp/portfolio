@@ -27,7 +27,7 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   )
 }
 
-function MediaSlot({ media, className }: { media: CaseBlockMedia; className?: string }) {
+function MediaSlot({ media, className, sizes = '(max-width: 809px) 100vw, 70vw' }: { media: CaseBlockMedia; className?: string; sizes?: string }) {
   return (
     <div className={className ?? styles.slot}>
       <MediaRenderer
@@ -36,7 +36,7 @@ function MediaSlot({ media, className }: { media: CaseBlockMedia; className?: st
         mediaType={media.type}
         mobileUrl={media.mobileUrl}
         alt={media.alt ?? ''}
-        sizes="(max-width: 809px) 100vw, 70vw"
+        sizes={sizes}
       />
     </div>
   )
@@ -146,6 +146,29 @@ export default function CaseBlocks({ blocks }: CaseBlocksProps) {
                         sizes="100vw"
                       />
                     </MaskReveal>
+                  </div>
+                )}
+              </section>
+            )
+
+          case 'video-duo':
+          case 'video-duo-reverse':
+            return (
+              <section key={i} className={block.layout === 'video-duo-reverse' ? styles.videoDuoReverse : styles.videoDuo}>
+                <div className={styles.videoDuoText}>
+                  <FadeUp>
+                    {block.label && <p className={styles.textLabel}>{block.label}</p>}
+                    {block.text  && <p className={styles.videoDuoBody}>{block.text}</p>}
+                  </FadeUp>
+                </div>
+                {block.media && (
+                  <div className={styles.videoDuoSmall}>
+                    <MaskReveal><MediaSlot media={block.media} sizes="(max-width: 809px) 100vw, 30vw" /></MaskReveal>
+                  </div>
+                )}
+                {block.media2 && (
+                  <div className={styles.videoDuoLarge}>
+                    <MaskReveal><MediaSlot media={block.media2} sizes="(max-width: 809px) 100vw, 65vw" /></MaskReveal>
                   </div>
                 )}
               </section>

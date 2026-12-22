@@ -64,6 +64,25 @@ export const projects: Project[] = [
         },
       },
       {
+        layout: 'video-duo',
+        label: 'everyday use',
+        text: 'every sport has its own way in. people start from what they practise, and the right product is a few taps away.',
+        media: {
+          imageUrl:  '/videos/decathlon-brand-identity/sports-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/sports.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/sports-mobile.mp4',
+          type: 'video',
+          alt: 'Carousel of sport cards: fitness, camping and running',
+        },
+        media2: {
+          imageUrl:  '/videos/decathlon-brand-identity/desk-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/desk.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/desk-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon app on a phone lying on a wooden table with sports gear',
+        },
+      },
+      {
         layout: 'overlay',
         label: 'in context',
         text: 'a brand system that performs at every scale.',

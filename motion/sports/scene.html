@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- "Encontre seu esporte" cards as an endless carousel (1080x1440, 7.5s loop), rendered by motion/render.mjs. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1440px; overflow: hidden; background: #e3e4f6; }
+  .card { position: absolute; left: 50%; top: 50%; width: 660px; height: 880px; margin: -440px 0 0 -330px; border-radius: 44px; background-size: cover; }
+</style>
+</head>
+<body>
+<script>
+const SIZE = { w: 1080, h: 1440 }, STEP = 2.5, N = 3, DURATION = STEP * N, GAP = 730
+const cards = [1, 2, 3].map(i => { const el = document.createElement('div'); el.className = 'card'; el.style.backgroundImage = `url(cards/${i}.png)`; document.body.appendChild(el); return el })
+const ease = x => x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2
+function setTime(t) {
+  t = ((t % DURATION) + DURATION) % DURATION
+  const i = Math.floor(t / STEP), pos = i + ease(Math.max(0, (t / STEP - i - .5) * 2))   // hold, then slide
+  cards.forEach((el, k) => {
+    const d = ((k - pos + N * 1.5) % N + N) % N - N / 2                                    // -1.5..1.5, wraps off-screen
+    const s = 1 - .22 * Math.min(1, Math.abs(d))
+    el.style.transform = `translateX(${d * GAP - Math.sign(d) * Math.min(1, Math.abs(d)) * 20}px) scale(${s})`
+  })
+}
+Object.assign(window, { SIZE, DURATION, setTime })
+window.ready = Promise.all([1, 2, 3].map(i => { const im = new Image(); im.src = `cards/${i}.png`; return im.decode() })).then(() => setTime(0))
+</script>
+</body>
+</html>

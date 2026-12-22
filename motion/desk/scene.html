@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  Decathlon app on a wooden table (1440x1488, 12s loop), rendered by motion/render.mjs.
+  photo.jpg is an AI-generated photo with a blank white screen; CORNERS come from corners.mjs.
+  The app is mapped onto the screen with a homography and multiplied over the white,
+  so the photo's own bezel and edges stay intact.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 1488px; overflow: hidden; background: #b98a55; }
+  #camera { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; transform-origin: 0 0; }
+  #photo { position: absolute; inset: 0; width: 2048px; height: 2048px; }
+  /* Built at 2x so the perspective raster stays sharp */
+  #screen { position: absolute; left: 0; top: 0; width: 750px; height: 1604px; transform-origin: 0 0; mix-blend-mode: multiply; border-radius: 96px; overflow: hidden; background: #fff; }
+  #ui { position: absolute; left: 0; top: 0; width: 375px; height: 802px; zoom: 2; overflow: hidden; }
+  .layer { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+  .content, .fixed { position: absolute; left: 0; width: 375px; background-size: 375px auto; background-repeat: no-repeat; }
+  .content { top: 0; }
+  .shade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .status { position: absolute; left: 0; top: 0; width: 375px; height: 47px; z-index: 15; display: flex; align-items: center; justify-content: space-between; background: #fff;
+            padding: 4px 28px 0 44px; font: 600 16px/1 -apple-system, "SF Pro Text", "Inter", sans-serif; color: #111; letter-spacing: -.2px; }
+  .status .icons { display: flex; gap: 6px; align-items: center; }
+  .island { position: absolute; left: 50%; top: 11px; width: 112px; height: 33px; margin-left: -56px; border-radius: 20px; background: #000; z-index: 20; }
+  .tap { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; z-index: 12; background: rgba(20,20,20,.22); opacity: 0; }
+  /* Warm afternoon light over the display */
+  .light { position: absolute; inset: 0; z-index: 30; background: linear-gradient(120deg, rgba(255,236,206,.10), rgba(255,226,186,.22)); mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+<div id="camera">
+  <img id="photo" src="photo.jpg">
+  <div id="screen"><div id="ui">
+    <div class="status"><span>9:41</span><span class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111"/><rect x="15" width="3" height="12" rx="1" fill="#111"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7A5.1 5.1 0 0 1 8 5.6Zm0 3.4c.5 0 1 .2 1.3.5L8 10.8 6.7 9.5c.3-.3.8-.5 1.3-.5Z" fill="#111"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#111" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#111"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="#111" fill-opacity=".45"/></svg>
+    </span></div>
+    <div id="layers"></div>
+    <div class="tap"></div><div class="island"></div><div class="light"></div>
+  </div></div>
+</div>
+<script>
+const SIZE = { w: 1440, h: 1488 }, DURATION = 12, VH = 802
+const CORNERS = [[949, 315.2], [1622.9, 434], [1254.6, 1744.2], [425.4, 1543.7]]   // tl tr br bl, photo px
+const CROP = { x: 180, y: 205, w: 1470 }                                          // framing: phone bleeds off the bottom
+const SCREENS = {
+  home: { src: '../phones/screens/2684-8036.png', h: 4377, navY: 4310, navH: 67 },
+  pdp:  { src: '../phones/screens/5250-7160.png', h: 3877, navY: 3802, navH: 75 },
+}
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const inOut = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2
+const out = x => 1 - (1 - x) ** 4
+const seg = (t, a, b, e = inOut) => e(clamp((t - a) / (b - a)))
+const track = (t, k) => { for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return k[i-1][1] + (k[i][1] - k[i-1][1]) * seg(t, k[i-1][0], k[i][0]); return k.at(-1)[1] }
+
+/* Homography: rectangle w x h -> CORNERS, as a CSS matrix3d */
+function homography(w, h, [p0, p1, p2, p3]) {
+  const dx1 = p1[0] - p2[0], dx2 = p3[0] - p2[0], dx3 = p0[0] - p1[0] + p2[0] - p3[0]
+  const dy1 = p1[1] - p2[1], dy2 = p3[1] - p2[1], dy3 = p0[1] - p1[1] + p2[1] - p3[1]
+  const det = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / det, k = (dx1 * dy3 - dx3 * dy1) / det
+  const a = p1[0] - p0[0] + g * p1[0], b = p3[0] - p0[0] + k * p3[0], d = p1[1] - p0[1] + g * p1[1], e = p3[1] - p0[1] + k * p3[1]
+  return `matrix3d(${[a/w, d/w, 0, g/w, b/h, e/h, 0, k/h, 0, 0, 1, 0, p0[0], p0[1], 0, 1].join(',')})`
+}
+document.getElementById('screen').style.transform = homography(750, 1604, CORNERS)
+
+const L = {}
+for (const [k, s] of Object.entries(SCREENS)) {
+  const el = document.createElement('div'); el.className = 'layer'
+  el.innerHTML = `<div class="content" style="height:${s.h}px;background-image:url(${s.src})"></div>
+    <div class="fixed" style="top:${VH - s.navH}px;height:${s.navH}px;background-image:url(${s.src});background-position:0 ${-s.navY}px"></div><div class="shade"></div>`
+  document.getElementById('layers').appendChild(el); L[k] = el
+}
+const scroll = (el, y) => { el.firstChild.style.transform = `translateY(${-y}px)` }
+const tapEl = document.querySelector('.tap')
+function taps(t, list) {
+  tapEl.style.opacity = 0
+  for (const [at, x, y] of list) { const p = (t - at) / .5; if (p <= 0 || p >= 1) continue
+    tapEl.style.left = x + 'px'; tapEl.style.top = y + 'px'; tapEl.style.opacity = p < .25 ? p / .25 : 1 - (p - .25) / .75; tapEl.style.transform = `scale(${.55 + .75 * out(p)})` }
+}
+
+function setTime(t) {
+  t = ((t % DURATION) + DURATION) % DURATION
+  /* Home -> tap "Corrida" -> product page -> back */
+  scroll(L.home, track(t, [[.7, 0], [2.3, 640], [10.6, 640], [11.8, 0]]))
+  scroll(L.pdp, track(t, [[4.3, 0], [5.7, 640], [6.6, 640], [8, 1330], [8.7, 1330], [9.9, 0]]))
+  taps(t, [[2.75, 160, 1070 - 640], [10, 28, 74]])
+  const p = seg(t, 3.05, 3.6) * (1 - seg(t, 10.25, 10.8))
+  L.home.style.transform = `translateX(${-110 * p}px)`
+  L.home.lastChild.style.opacity = .12 * p
+  L.pdp.style.transform = `translateX(${375 * (1 - p)}px)`
+  L.pdp.style.visibility = p > 0 ? 'visible' : 'hidden'
+  /* Slow push in and out, so the loop has no jump */
+  const z = 1 + .05 * (1 - Math.cos(2 * Math.PI * t / DURATION)) / 2, s = SIZE.w / CROP.w * z
+  const fx = 1010, fy = 1000, ox = (fx - CROP.x) * SIZE.w / CROP.w, oy = (fy - CROP.y) * SIZE.w / CROP.w
+  document.getElementById('camera').style.transform = `translate(${ox - fx * s}px, ${oy - fy * s}px) scale(${s})`
+}
+Object.assign(window, { SIZE, DURATION, setTime })
+window.ready = Promise.all(['photo.jpg', ...Object.values(SCREENS).map(s => s.src)].map(src => { const i = new Image(); i.src = src; return i.decode() })).then(() => setTime(0))
+</script>
+</body>
+</html>
