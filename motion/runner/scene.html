@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  The runner photo in motion (16:9, 1920x1080, 10s loop), rendered by motion/render.mjs.
+  man.png is the runner cut out of the photo; park.jpg is the photo without the runner, mirrored on both
+  sides so it can drift. Two copies of the park, half a cycle apart, cross-fade so the loop has no seam.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #1c211c; }
+  #cam { position: absolute; left: 0; top: 0; width: 1456px; height: 816px; transform-origin: 0 0; }
+  .park { position: absolute; left: -1456px; top: 0; width: 4368px; height: 816px; will-change: transform; }
+  #man { position: absolute; left: 320px; top: 210px; width: 340px; height: 560px; transform-origin: 60% 90%; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="cam"><img class="park" src="park.jpg"><img class="park" src="park.jpg"><img id="man" src="man.png"></div>
+<canvas id="air" width="1920" height="1080"></canvas>
+<script>
+const SIZE = { w: 1920, h: 1080 }, DURATION = 10, POSTER = 0, TAU = Math.PI * 2, DRIFT = 1000
+const [p0, p1] = document.querySelectorAll('.park'), man = document.getElementById('man'), cam = document.getElementById('cam')
+const ctx = document.getElementById('air').getContext('2d')
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647
+const DUST = Array.from({ length: 46 }, () => ({ x: rnd(), y: .25 + rnd() * .75, r: 1 + rnd() * 3.2, n: 1 + Math.floor(rnd() * 3), a: .1 + rnd() * .3, k: rnd() }))
+const STREAKS = Array.from({ length: 12 }, () => ({ x: rnd(), y: .1 + rnd() * .85, w: 260 + rnd() * 520, n: 3 + Math.floor(rnd() * 4), a: .03 + rnd() * .06 }))
+function setTime(t) {
+  const k = ((t / DURATION) % 1 + 1) % 1
+  ;[p0, p1].forEach((el, i) => {
+    const p = (k + .5 + i * .5) % 1
+    el.style.transform = `translateX(${(.5 - p) * DRIFT}px)`
+    if (i) el.style.opacity = 1 - Math.abs(2 * p - 1)
+  })
+  const step = Math.sin(k * TAU * 6)                                    // footfall rhythm, in slow motion
+  man.style.transform = `translate(${Math.sin(k * TAU) * 9}px, ${-3.5 * step}px) rotate(${.35 * Math.sin(k * TAU * 3)}deg)`
+  const z = 1.05 + .025 * Math.sin(k * TAU - Math.PI / 2), s = 1920 / 1456 * z
+  cam.style.transform = `translate(${960 - 660 * s + (660 - 728) * s / z}px, ${540 - 430 * s + (430 - 408) * s / z + 1.5 * step}px) scale(${s})`
+  ctx.clearRect(0, 0, 1920, 1080)
+  for (const d of STREAKS) {
+    const x = ((d.x - k * d.n) % 1 + 1) % 1 * (1920 + d.w * 2) - d.w, g = ctx.createLinearGradient(x, 0, x + d.w, 0)
+    g.addColorStop(0, 'rgba(255,240,215,0)'); g.addColorStop(.5, `rgba(255,240,215,${d.a})`); g.addColorStop(1, 'rgba(255,240,215,0)')
+    ctx.fillStyle = g; ctx.fillRect(x, d.y * 1080, d.w, 2.5)
+  }
+  for (const d of DUST) {
+    const x = ((d.x - k * d.n) % 1 + 1) % 1 * 2000 - 40, y = d.y * 1080 + Math.sin((k + d.k) * TAU) * 22, w = d.r * (1.5 + d.n)
+    ctx.fillStyle = `rgba(255,238,205,${d.a})`; ctx.filter = 'blur(1.5px)'; ctx.beginPath(); ctx.ellipse(x, y, w, d.r, 0, 0, TAU); ctx.fill()
+  }
+  ctx.filter = 'none'
+}
+Object.assign(window, { SIZE, DURATION, POSTER, setTime })
+window.ready = Promise.all([...document.images].map(i => i.decode())).then(() => setTime(0))
+</script>
+</body>
+</html>

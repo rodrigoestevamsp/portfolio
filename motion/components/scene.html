@@ -17,9 +17,9 @@
 
   #hot img { inset: 0; width: 300px; height: 162px; }
   .ring { position: absolute; width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px; border-radius: 50%; border: 1.5px solid #fff; }
-  #coupons { border-radius: 0; background: none; overflow: visible; }
-  .coupon { position: absolute; top: 0; width: 143px; height: 249px; border-radius: 20px; overflow: hidden; }
-  .coupon img { width: 143px; height: 249px; }
+  #banners { background: none; }
+  .banner { position: absolute; border-radius: 20px; overflow: hidden; will-change: transform; }
+  .banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 
   #header img { left: 0; top: 6px; width: 358px; height: 60.6px; }
   #typed { position: absolute; top: 28px; height: 18px; right: 66px; background: #f5f4f5; }
@@ -52,8 +52,10 @@
     <img src="price.png" style="left:16px;top:16px;width:252px;height:109px">
     <img class="buy" id="buy" src="buy.png" style="top:143px"><img class="buy" src="cart.png" style="top:199px">
   </div>
-  <div class="tile" id="coupons" style="left:24px; top:477px; width:300px;height:249px">
-    <div class="coupon" style="left:0"><img src="coupon-1.png"></div><div class="coupon" style="left:157px"><img src="coupon-2.png"></div>
+  <div class="tile" id="banners" style="left:24px; top:477px; width:300px;height:249px">
+    <div class="banner" id="b1" style="left:0;top:0;width:143px;height:249px"><img src="card-rain.jpg"></div>
+    <div class="banner" id="b2" style="left:157px;top:0;width:143px;height:249px"><img src="card-play.jpg"></div>
+    <div class="banner" id="b3" style="left:0;top:0;width:300px;height:249px"><img src="card-kiprun.jpg"></div>
   </div>
 
   <div class="tile" id="header"    style="left:338px;top:24px; width:358px;height:72px"><img src="header.png"><div id="typed"></div><div id="caret"></div></div>
@@ -76,7 +78,7 @@
   <div class="touch"></div>
 </div>
 <script>
-const SIZE = { w: 2000, h: 1500 }, DURATION = 12, POSTER = 7.6
+const SIZE = { w: 2000, h: 1500 }, DURATION = 12, POSTER = 7.4
 const $ = id => document.getElementById(id)
 const clamp = x => Math.min(1, Math.max(0, x))
 const inOut = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2
@@ -92,9 +94,9 @@ $('hot').insertAdjacentHTML('beforeend', PLUS.map(([x, y]) => `<div class="ring"
 const rings = [...document.querySelectorAll('.ring')]
 
 /* Order in which the pieces arrive (and leave) */
-const ORDER = ['highlight', 'price', 'product', 'header', 'sizes', 'hot', 'tabs', 'coupons', 'who']
-/* Taps on the board: [time, x, y, dragX] */
-const TAPS = [[3.5, 640, 330, -190], [4.7, 951, 58, 0], [5.6, 517, 636, 0], [6.6, 904, 531, 0], [8.2, 174, 367, 0], [9.3, 420, 330, 190]]
+const ORDER = ['highlight', 'price', 'product', 'header', 'sizes', 'hot', 'tabs', 'banners', 'who']
+/* Taps on the board: [time, x, y, dragX, dragY] */
+const TAPS = [[3.5, 640, 330, -190], [4.7, 951, 58, 0], [5.6, 517, 636, 0], [6.6, 904, 531, 0], [7.5, 174, 640, 0, -90], [8.4, 174, 367, 0], [9.3, 420, 330, 190]]
 const touch = document.querySelector('.touch')
 
 function setTime(t) {
@@ -130,13 +132,15 @@ function setTime(t) {
   state($('women'), 1 - m); state($('men'), m)
 
   // Buy button press
-  const p = Math.sin(Math.PI * clamp((t - 8.25) / .4))
+  const p = Math.sin(Math.PI * clamp((t - 8.45) / .4))
   $('buy').style.transform = `scale(${1 - .05 * p})`
 
-  // Coupons float out of phase; hotspots pulse
-  document.querySelectorAll('.coupon').forEach((c, i) => {
-    c.style.transform = `translateY(${Math.sin((t / DURATION * 3 + i * .5) * 2 * Math.PI) * 3}px)`
-  })
+  // Banners: a swipe up brings the wide one, the two cards leave one after the other
+  $('b1').style.transform = `translateY(${-263 * seg(t, 7.6, 8.4, out)}px)`
+  $('b2').style.transform = `translateY(${-263 * seg(t, 7.68, 8.48, out)}px)`
+  $('b3').style.transform = `translateY(${263 * (1 - seg(t, 7.72, 8.55, out))}px)`
+
+  // Hotspots pulse
   rings.forEach((r, i) => { const k = ((t + 6 - i * .35) % 2) / 1.3; r.style.opacity = k < 1 ? .9 * (1 - k) : 0; r.style.transform = `scale(${1 + k * 1.1})` })
 
   // Finger
@@ -144,7 +148,7 @@ function setTime(t) {
   if (!g) { touch.style.opacity = 0; return }
   const q = t - g[0] + .15, d = inOut(clamp((q - .15) / .4))
   touch.style.opacity = clamp(q / .12) * (1 - clamp((q - .5) / .25))
-  touch.style.transform = `translate(${g[1] + g[3] * d}px, ${g[2]}px) scale(${1.25 - .25 * clamp(q / .15)})`
+  touch.style.transform = `translate(${g[1] + g[3] * d}px, ${g[2] + (g[4] || 0) * d}px) scale(${1.25 - .25 * clamp(q / .15)})`
 }
 Object.assign(window, { SIZE, DURATION, POSTER, setTime })
 window.ready = Promise.all([...document.images].map(i => i.decode())).then(() => setTime(0))

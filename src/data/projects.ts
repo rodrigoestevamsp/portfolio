@@ -87,7 +87,10 @@ export const projects: Project[] = [
         label: 'in context',
         text: 'a brand system that performs at every scale.',
         media: {
-          imageUrl: '/images/projects/decathlon-brand-identity/in-context-runner.jpg',
+          imageUrl:  '/videos/decathlon-brand-identity/runner-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/runner.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/runner-mobile.mp4',
+          type: 'video',
           alt: 'Man running past a park, with the background blurred by speed',
         },
         media2: {
@@ -121,7 +124,7 @@ export const projects: Project[] = [
           mediaUrl:  '/videos/decathlon-brand-identity/components.mp4',
           mobileUrl: '/videos/decathlon-brand-identity/components-mobile.mp4',
           type: 'video',
-          alt: 'Decathlon interface components at work: search, highlights carousel, product card, sizes, coupons and tabs',
+          alt: 'Decathlon interface components at work: search, highlights carousel, product card, sizes, banners and tabs',
         },
       },
       {
