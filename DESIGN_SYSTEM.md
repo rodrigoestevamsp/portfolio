@@ -44,7 +44,8 @@ Tema único, escuro.
 Regras
 - Texto sempre `--color-text` ou `--color-text-muted`. Não há terceira cor de texto.
 - Divisórias sempre 1px de `--color-overlay-sm`.
-- Cores de marca de um case (ex.: o roxo `#110633` em `Results`) ficam no CSS do componente do case, não aqui.
+- `Results` é o único bloco invertido: fundo `--color-white`, todo o texto em `--color-bg` e divisórias de `--color-bg` a 15%.
+- Cores de marca de um case ficam no CSS do componente do case, não aqui.
 
 ---
 
