@@ -87,10 +87,7 @@ export const projects: Project[] = [
         label: 'in context',
         text: 'a brand system that performs at every scale.',
         media: {
-          imageUrl:  '/videos/decathlon-brand-identity/runner-poster.jpg',
-          mediaUrl:  '/videos/decathlon-brand-identity/runner.mp4',
-          mobileUrl: '/videos/decathlon-brand-identity/runner-mobile.mp4',
-          type: 'video',
+          imageUrl: '/images/projects/decathlon-brand-identity/in-context-runner.jpg',
           alt: 'Man running past a park, with the background blurred by speed',
         },
         media2: {

@@ -62,25 +62,31 @@ function OverlayBlock({ block, reverse = false }: { block: CaseBlock; reverse?: 
 
       {/* Background image with parallax */}
       <div className={styles.overlayBg}>
-        <motion.div className={styles.overlayBgInner} style={{ y: bgY }}>
-          {block.media && (
-            <MediaRenderer
-              imageUrl={block.media.imageUrl}
-              mediaUrl={block.media.mediaUrl}
-              mediaType={block.media.type}
-              mobileUrl={block.media.mobileUrl}
-              alt={block.media.alt ?? ''}
-              sizes="100vw"
-            />
-          )}
-        </motion.div>
-
-        <div className={styles.overlayScrim} aria-hidden />
+        {/* The block is tall, so the wipe waits until a good part of it is on screen */}
+        <MaskReveal duration={1.3} offset={35}>
+          <motion.div className={styles.overlayBgInner} style={{ y: bgY }}>
+            {block.media && (
+              <MediaRenderer
+                imageUrl={block.media.imageUrl}
+                mediaUrl={block.media.mediaUrl}
+                mediaType={block.media.type}
+                mobileUrl={block.media.mobileUrl}
+                alt={block.media.alt ?? ''}
+                sizes="100vw"
+              />
+            )}
+          </motion.div>
+          <div className={styles.overlayScrim} aria-hidden />
+        </MaskReveal>
 
         {(block.label || block.text) && (
           <div className={reverse ? styles.overlayTextBoxRight : styles.overlayTextBox}>
-            {block.label && <p className={styles.textLabel}>{block.label}</p>}
-            {block.text  && <p className={styles.overlayTitle}>{block.text}</p>}
+            <FadeUp delay={0.5}>
+              <div className={styles.overlayText}>
+                {block.label && <p className={styles.textLabel}>{block.label}</p>}
+                {block.text  && <p className={styles.overlayTitle}>{block.text}</p>}
+              </div>
+            </FadeUp>
           </div>
         )}
       </div>

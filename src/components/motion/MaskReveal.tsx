@@ -11,6 +11,8 @@ interface MaskRevealProps {
   /** seconds */
   duration?: number
   delay?: number
+  /** how far above the bottom of the viewport the frame's top must be to start, in % */
+  offset?: number
 }
 
 /**
@@ -19,9 +21,9 @@ interface MaskRevealProps {
  * inner layer, run once when the frame's top enters the viewport.
  * The frame shows the surface colour until the media has painted.
  */
-export default function MaskReveal({ children, className, duration = 1, delay = 0 }: MaskRevealProps) {
+export default function MaskReveal({ children, className, duration = 1, delay = 0, offset = 12 }: MaskRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' })
+  const inView = useInView(ref, { once: true, margin: `0px 0px ${-offset}% 0px` })
   const reduce = useReducedMotion()
 
   const transition = { duration, delay, ease: EASE_MASK }
