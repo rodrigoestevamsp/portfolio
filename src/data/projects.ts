@@ -116,7 +116,13 @@ export const projects: Project[] = [
         layout: 'feature',
         label: 'identity',
         text: 'a flexible visual system built to work across every sport and every market.',
-        media: { imageUrl: '/images/projects/decathlon-brand-identity/feature.png', alt: 'visual system detail' },
+        media: {
+          imageUrl:  '/videos/decathlon-brand-identity/components-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/components.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/components-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon interface components at work: search, highlights carousel, product card, sizes, coupons and tabs',
+        },
       },
       {
         layout: 'feature-reverse',
