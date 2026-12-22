@@ -356,6 +356,16 @@
     bottom: auto;
   }
 
+  /* the text sits at the top here, so the dark end of the scrim does too */
+  .overlayScrim {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.65) 0%,
+      rgba(0, 0, 0, 0.5) 45%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+  }
+
   .overlayCard,
   .overlayCardLeft {
     transform: none !important; /* overrides the scroll parallax */
