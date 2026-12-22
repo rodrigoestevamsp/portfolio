@@ -91,11 +91,11 @@ export const projects: Project[] = [
           alt: 'Man running past a park, with the background blurred by speed',
         },
         media2: {
-          imageUrl:  '/videos/decathlon-brand-identity/splash-phone-poster.jpg',
-          mediaUrl:  '/videos/decathlon-brand-identity/splash-phone.mp4',
-          mobileUrl: '/videos/decathlon-brand-identity/splash-phone-mobile.mp4',
+          imageUrl:  '/videos/decathlon-brand-identity/camp-phone-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/camp-phone.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/camp-phone-mobile.mp4',
           type: 'video',
-          alt: 'Decathlon app opening with the animated logo on a phone',
+          alt: 'Decathlon app home on a phone, with a camping video behind the product carousel',
         },
       },
       {

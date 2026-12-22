@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  Phone on the Home screen, scrolling to the "Pronto para acampar" banner, whose background is a
+  video (1600x1200, 10s loop), rendered by motion/render.mjs.
+  From the Figma file "App _ Home page + Favoritos_theo", frame 2684:9675 (home.png = page y 1300..2800 at 3x).
+  Before rendering, extract the clip, one source frame per rendered frame (300):
+  mkdir -p motion/camp/frames && ffmpeg -i motion/camp/clip.mp4 -q:v 2 -start_number 0 motion/camp/frames/%03d.jpg
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1200px; overflow: hidden; background: #e3e4f6; }
+  .phone { position: absolute; left: 50%; top: 64px; width: 395px; height: 832px; margin-left: -346px; transform: scale(1.75); transform-origin: 0 0; border-radius: 62px;
+           background: linear-gradient(145deg, #3a3a3a, #161616 45%, #2b2b2b); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), 0 26px 60px rgba(28,34,96,.34); }
+  .screen { position: absolute; left: 10px; top: 10px; width: 375px; height: 812px; border-radius: 52px; overflow: hidden; background: #fff; }
+  .island { position: absolute; left: 50%; top: 11px; width: 120px; height: 35px; margin-left: -60px; border-radius: 20px; background: #000; }
+  .status { position: absolute; inset: 0 0 auto; height: 47px; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0 46px; font: 600 16px/1 -apple-system, "SF Pro Text", "Inter", sans-serif; color: #111; background: #fff; }
+  .status span { display: flex; gap: 6px; align-items: center; }
+  #page { position: absolute; left: 0; top: 0; width: 375px; height: 1500px; background: url(home.png) 0 0 / 375px auto no-repeat; will-change: transform; }
+  .banner { position: absolute; left: 0; top: 717px; width: 375px; height: 500px; overflow: hidden; }
+  .banner canvas { position: absolute; inset: 0; width: 375px; height: 500px; }
+  .banner .title { position: absolute; left: 16px; top: 16px; width: 260px; height: 32px; }
+  #cards { position: absolute; left: 16px; top: 380px; display: flex; gap: 8px; will-change: transform; }
+  #cards img { width: 330px; height: 88px; border-radius: 16px; }
+  .bar { position: absolute; left: 155.5px; top: 483px; width: 64px; height: 2px; background: rgba(255,255,255,.4); }
+  .bar i { position: absolute; left: 0; top: 0; width: 23px; height: 2px; background: #fff; }
+  #touch { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255,255,255,.82); box-shadow: 0 2px 12px rgba(0,0,0,.28), 0 0 0 .5px rgba(0,0,0,.12); opacity: 0; }
+</style>
+</head>
+<body>
+<div class="phone"><div class="screen">
+  <div id="page">
+    <div class="banner">
+      <canvas id="clip" width="810" height="1080"></canvas>
+      <img class="title" src="title.svg" alt="">
+      <div id="cards"><img src="card.png" alt=""><img src="card.png" alt=""><img src="card.png" alt=""></div>
+      <div class="bar"><i id="handle"></i></div>
+    </div>
+  </div>
+  <div id="touch"></div>
+  <div class="status"><span>9:41</span><span>
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="#111"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7A5.1 5.1 0 0 1 8 5.6Zm0 3.4c.5 0 1 .2 1.3.5L8 10.8 6.7 9.5c.3-.3.8-.5 1.3-.5Z" fill="#111"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#111" stroke-opacity=".5" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#111"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="#111" fill-opacity=".5"/></svg>
+  </span></div>
+  <div class="island"></div>
+</div></div>
+<script>
+const SIZE = { w: 1600, h: 1200 }, DURATION = 10, POSTER = 2.4, FPS = 30
+const $ = id => document.getElementById(id)
+const clamp = x => Math.min(1, Math.max(0, x))
+const inOut = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2
+const out = x => 1 - (1 - x) ** 4
+/* Each gesture: the finger drags for .45s, then the page or carousel settles */
+const track = (t, keys) => keys.reduce((v, [a, b, to]) => v + (to - v) * out(clamp((t - a) / (b - a))), 0)
+
+const SCROLL = [[.4, 1.5, 658], [8.8, 9.8, 0]]      // 0: banner still below the crop; 658: banner under the status bar
+const SLIDE  = [[4.0, 4.8, 338], [6.3, 7.1, 676]]   // resets while the banner is out of view
+const TOUCH  = [                                    // [start, x0, y0, x1, y1]
+  [.25, 187, 560, 187, 250], [3.85, 270, 488, 90, 488], [6.15, 270, 488, 90, 488], [8.65, 187, 270, 187, 560],
+]
+
+const ctx = $('clip').getContext('2d')
+async function setTime(t) {
+  t = ((t % DURATION) + DURATION) % DURATION
+  const f = Math.min(299, Math.round(t * FPS)), img = new Image()
+  img.src = `frames/${String(f).padStart(3, '0')}.jpg`
+  await img.decode()
+  ctx.drawImage(img, 0, 0)
+
+  $('page').style.transform = `translateY(${-track(t, SCROLL)}px)`
+  const slide = t > 9.9 ? 0 : track(t, SLIDE)
+  $('cards').style.transform = `translateX(${-slide}px)`
+  $('handle').style.transform = `translateX(${slide / 676 * 41}px)`
+
+  const g = TOUCH.find(([a]) => t >= a && t <= a + .75), el = $('touch')
+  if (!g) { el.style.opacity = 0; return }
+  const p = t - g[0], m = inOut(clamp((p - .12) / .45))
+  el.style.opacity = clamp(p / .12) * (1 - clamp((p - .55) / .2))
+  el.style.transform = `translate(${g[1] + (g[3] - g[1]) * m}px, ${g[2] + (g[4] - g[2]) * m}px) scale(${1.25 - .25 * clamp(p / .15)})`
+}
+Object.assign(window, { SIZE, DURATION, POSTER, setTime })
+window.ready = Promise.all([...document.images].map(i => i.decode())).then(() => setTime(0))
+</script>
+</body>
+</html>
