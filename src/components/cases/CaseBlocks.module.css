@@ -229,6 +229,11 @@
 
   .splitSlot { aspect-ratio: 4 / 3; }
 
+  /* Square, so scenes with a centred object keep their margins */
+  .splitSlot:has(video) {
+    aspect-ratio: 1;
+  }
+
   .text { padding: 0 16px; }
 
   .feature,

@@ -126,7 +126,7 @@ export default function CaseBlocks({ blocks }: CaseBlocksProps) {
             return (
               <FadeUp key={i}>
                 <div className={styles.full}>
-                  {block.media && <MediaSlot media={block.media} className={styles.fullSlot} />}
+                  {block.media && <MediaSlot media={block.media} className={styles.fullSlot} sizes="100vw" />}
                 </div>
               </FadeUp>
             )

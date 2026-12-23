@@ -108,8 +108,11 @@ export const projects: Project[] = [
           alt: 'Decathlon logo drawing itself in white on brand blue',
         },
         media2: {
-          imageUrl: '/images/projects/decathlon-brand-identity/split-runners.jpg',
-          alt: 'Two trail runners climbing a rocky slope in golden light',
+          imageUrl:  '/videos/decathlon-brand-identity/split-cards-poster.jpg',
+          mediaUrl:  '/videos/decathlon-brand-identity/split-cards.mp4',
+          mobileUrl: '/videos/decathlon-brand-identity/split-cards-mobile.mp4',
+          type: 'video',
+          alt: 'Decathlon card turning to show a camping kit, a camp in the mountains and a shoe fact sheet',
         },
       },
       {
@@ -134,6 +137,13 @@ export const projects: Project[] = [
           mobileUrl: '/videos/decathlon-brand-identity/checkout-mobile.mp4',
           type: 'video',
           alt: 'Decathlon app checkout on phones: cart, delivery, payment and order confirmation',
+        },
+      },
+      {
+        layout: 'full',
+        media: {
+          imageUrl: '/images/projects/decathlon-brand-identity/trail-runners.jpg',
+          alt: 'Two trail runners climbing a rocky slope in golden light',
         },
       },
       {
