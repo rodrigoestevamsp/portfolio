@@ -150,9 +150,9 @@ export const projects: Project[] = [
         layout: 'results',
         label: 'the results.',
         stats: [
-          { value: '40+ markets', description: 'brand system rolled out across europe and beyond.' },
-          { value: '3× faster', description: 'design production time after system implementation.' },
-          { value: '98% adoption', description: 'of new identity across all decathlon touchpoints.' },
+          { value: '+18% CR', description: 'increase in conversion rate across both platforms (Android/iOS), year over year, March 2024 vs March 2025.' },
+          { value: '$4.2mm', description: 'increase in digital channel revenue, year over year.' },
+          { value: '4.8', description: 'improved app rating on the App Store and Google Play.' },
         ],
       },
     ],
