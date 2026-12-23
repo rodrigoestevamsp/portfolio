@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import MediaRenderer from '@/components/media/MediaRenderer'
 import MaskReveal from '@/components/motion/MaskReveal'
+import Billboard from '@/components/cases/Billboard'
 import KeyProblems from '@/components/cases/KeyProblems'
 import Results from '@/components/cases/Results'
 import type { CaseBlock, CaseBlockMedia } from '@/types/project'
@@ -130,6 +131,9 @@ export default function CaseBlocks({ blocks }: CaseBlocksProps) {
                 </div>
               </FadeUp>
             )
+
+          case 'billboard':
+            return block.media && block.text ? <Billboard key={i} media={block.media} headline={block.text} /> : null
 
           case 'video-full':
             return (

@@ -1,6 +1,6 @@
 export type ProjectCategory = 'branding' | 'digital'
 export type ProjectMediaType = 'gif' | 'video'
-export type CaseBlockLayout = 'full' | 'split' | 'text' | 'feature' | 'feature-reverse' | 'overlay' | 'overlay-reverse' | 'key-problems' | 'results' | 'video-full' | 'video-duo' | 'video-duo-reverse'
+export type CaseBlockLayout = 'full' | 'split' | 'text' | 'feature' | 'feature-reverse' | 'billboard' | 'overlay' | 'overlay-reverse' | 'key-problems' | 'results' | 'video-full' | 'video-duo' | 'video-duo-reverse'
 
 export interface CaseBlockStat {
   value: string        // e.g. "30+ sites", "12.58%"

@@ -140,10 +140,11 @@ export const projects: Project[] = [
         },
       },
       {
-        layout: 'full',
+        layout: 'billboard',
+        text: 'Endorphins for all',
         media: {
-          imageUrl: '/images/projects/decathlon-brand-identity/trail-runners.jpg',
-          alt: 'Two trail runners climbing a rocky slope in golden light',
+          imageUrl: '/images/projects/decathlon-brand-identity/billboard.jpg',
+          alt: 'Giant Decathlon billboard on a stone building: six children running on an athletics track',
         },
       },
       {

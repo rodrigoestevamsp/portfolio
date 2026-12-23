@@ -1,0 +1,66 @@
+/* Everything here is measured on billboard.jpg: cqw = % of the photo's width */
+.root {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.headline {
+  position: absolute;
+  left: 49.75%; /* centre of the banner */
+  top: 42.5%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 0.24em;
+  font-size: 9.9cqw;
+  font-weight: var(--font-weight-med);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--color-text-warm);
+  text-transform: none; /* campaign line, set as printed */
+  white-space: nowrap;
+}
+
+/* Room for the p's descender inside the clip */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.05em 0.24em;
+  margin: -0.06em -0.05em -0.24em;
+}
+
+.word {
+  display: block;
+}
+
+.logo {
+  position: absolute;
+  left: 49.55%; /* the lamp post falls between the A and the T */
+  top: 72.1%;
+  width: 20.4%;
+  transform: translateX(-50%);
+  color: var(--color-text-warm);
+  overflow: visible;
+}
+
+.logo path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* 130 x 240 px cut-out at 2690, 2160 of the original */
+.post {
+  position: absolute;
+  left: 49.449%;
+  top: 70.588%;
+  width: 2.39%;
+  height: 7.843%;
+}
