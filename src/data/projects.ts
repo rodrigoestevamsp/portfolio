@@ -6,7 +6,7 @@ export const projects: Project[] = [
   {
     slug: 'decathlon-brand-identity',
     title: 'Revamp Decathlon\'s Digital Experience',
-    headline: 'Introducing a new app\u00a0— redefining a global sports brand for Brazil',
+    headline: 'Introducing a new app\u00a0— redefining a global sports brand\u00a0for\u00a0Brazil',
     category: 'branding',
     year: 2024,
     imageUrl: '/images/projects/decathlon-brand-identity/thumbnail.png',

@@ -55,7 +55,6 @@
   line-height: var(--leading-display);
   color: var(--color-text);
   text-transform: lowercase;
-  text-wrap: balance;
 }
 
 .meta {
