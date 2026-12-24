@@ -55,6 +55,7 @@
   line-height: var(--leading-display);
   color: var(--color-text);
   text-transform: lowercase;
+  text-wrap: balance;
 }
 
 .meta {
@@ -73,18 +74,20 @@
 /* ─── Description ────────────────────────────────────────── */
 .description {
   max-width: var(--container-content);
-  margin: 0 auto clamp(48px, 6vw, 96px);
+  margin: 0 auto clamp(36px, 7.3vw, 110px);
   padding: 0 28px;
 }
 
 .descriptionText {
-  font-size: clamp(18px, 2vw, 30px);
+  font-size: clamp(20px, 2.22vw, 34px);
   font-weight: var(--font-weight-med);
   letter-spacing: -0.02em;
-  line-height: 1.4;
+  line-height: 1.2;
   color: var(--color-text-muted);
   text-transform: lowercase;
-  max-width: 72ch;
+  white-space: pre-line;
+  text-wrap: pretty;
+  max-width: 1304px;
 }
 
 /* ─── Next project ───────────────────────────────────────── */
@@ -151,7 +154,7 @@
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 809px) {
   .heroContent {
-    padding: clamp(28px, 5vw, 48px) 16px clamp(12px, 2vw, 24px);
+    padding: clamp(28px, 5vw, 48px) 16px 24px;
   }
 
   .description {

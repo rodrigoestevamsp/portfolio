@@ -34,6 +34,7 @@ export interface CaseBlock {
 export interface Project {
   slug: string
   title: string
+  headline?: string       // case page title — falls back to title
   category: ProjectCategory
   year: number
   imageUrl: string        // homepage card thumbnail (3:2, 1800×1200)

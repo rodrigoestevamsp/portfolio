@@ -5,30 +5,26 @@ export const projects: Project[] = [
   /* ── Decathlon — Brand Identity ───────────────────────────── */
   {
     slug: 'decathlon-brand-identity',
-    title: 'Revamp Decathlons Digital Experience',
+    title: 'Revamp Decathlon\'s Digital Experience',
+    headline: 'Introducing a new app\u00a0— redefining a global sports brand for Brazil',
     category: 'branding',
     year: 2024,
     imageUrl: '/images/projects/decathlon-brand-identity/thumbnail.png',
     heroImageUrl: '/images/projects/decathlon-brand-identity/hero.png',
-    description: 'We set out on a new challenge to complete reboot our app in South America.',
+    description: 'We set out on a new challenge to completely reboot our app in South America.\nUsing React Native, we revamped our digital presence, aiming to increase conversion and bring less friction to the customer journey through continuous discovery and delivery.',
     featured: true,
     blocks: [
-      {
-        layout: 'text',
-        label: 'approach',
-        text: 'redefining a global sports brand through type, color, and system thinking.',
-      },
       {
         layout: 'key-problems',
         label: 'key problems',
         columns: [
           {
             icon: 'brand',
-            title: 'brand fragmentation.',
+            title: 'errors & low satisfaction.',
             items: [
-              'inconsistent identity across markets',
-              'no unified visual language',
-              'disconnected touchpoints',
+              'poor mobile performance and experience',
+              'low satisfaction in our nps',
+              'disconnected touchpoints & services',
             ],
           },
           {
@@ -36,8 +32,8 @@ export const projects: Project[] = [
             title: 'digital experience.',
             items: [
               'outdated ui patterns across platforms',
-              'no scalable design system',
-              'poor mobile performance',
+              'no scalable design system & code',
+              'lack of features & services to support the brand',
             ],
           },
           {
@@ -166,14 +162,9 @@ export const projects: Project[] = [
     category: 'branding',
     year: 2025,
     imageUrl: '/images/projects/decathlon-campaign/thumbnail.png',
-    description: 'campaign identity for decathlon\'s seasonal sport activation, bridging performance and everyday accessibility.',
+    description: 'campaign identity for decathlon\'s seasonal sport activation, bridging performance and everyday accessibility.\nsport for everyone — a campaign that speaks to performance and accessibility at once.',
     featured: true,
     blocks: [
-      {
-        layout: 'text',
-        label: 'campaign',
-        text: 'sport for everyone — a campaign that speaks to performance and accessibility at once.',
-      },
       {
         layout: 'key-problems',
         label: 'key problems',
@@ -257,14 +248,9 @@ export const projects: Project[] = [
     category: 'branding',
     year: 2024,
     imageUrl: '/images/projects/brand-project/thumbnail.png',
-    description: 'a comprehensive brand identity built from the ground up — strategy, visual language, and system.',
+    description: 'a comprehensive brand identity built from the ground up — strategy, visual language, and system.\nbuilding a brand that earns trust from day one.',
     featured: true,
     blocks: [
-      {
-        layout: 'text',
-        label: 'challenge',
-        text: 'building a brand that earns trust from day one.',
-      },
       {
         layout: 'key-problems',
         label: 'key problems',
@@ -348,14 +334,9 @@ export const projects: Project[] = [
     category: 'digital',
     year: 2023,
     imageUrl: '/images/projects/geekie/thumbnail.png',
-    description: 'product design for a leading brazilian edtech platform — making personalised learning accessible to millions of students.',
+    description: 'product design for a leading brazilian edtech platform — making personalised learning accessible to millions of students.\ndesigning for education means designing for every student, everywhere.',
     featured: true,
     blocks: [
-      {
-        layout: 'text',
-        label: 'context',
-        text: 'designing for education means designing for every student, everywhere.',
-      },
       {
         layout: 'key-problems',
         label: 'key problems',
@@ -439,13 +420,8 @@ export const projects: Project[] = [
     category: 'digital',
     year: 2024,
     imageUrl: '/images/projects/reframe-pixelate/thumbnail.png',
-    description: 'experimental visual tool for image manipulation, exploring pixel art aesthetics in contemporary design contexts.',
+    description: 'experimental visual tool for image manipulation, exploring pixel art aesthetics in contemporary design contexts.\npixel art as a contemporary visual language — not retro, but radically present.',
     blocks: [
-      {
-        layout: 'text',
-        label: 'concept',
-        text: 'pixel art as a contemporary visual language — not retro, but radically present.',
-      },
       {
         layout: 'key-problems',
         label: 'key problems',
@@ -529,13 +505,8 @@ export const projects: Project[] = [
     category: 'digital',
     year: 2023,
     imageUrl: '/images/projects/reframe-wood-shade/thumbnail.png',
-    description: 'material-driven design system inspired by natural wood textures and organic shadow play.',
+    description: 'material-driven design system inspired by natural wood textures and organic shadow play.\nnature as the starting point — grain, shadow, and warmth as design principles.',
     blocks: [
-      {
-        layout: 'text',
-        label: 'material',
-        text: 'nature as the starting point — grain, shadow, and warmth as design principles.',
-      },
       {
         layout: 'key-problems',
         label: 'key problems',
@@ -619,13 +590,8 @@ export const projects: Project[] = [
     category: 'digital',
     year: 2023,
     imageUrl: '/images/projects/reframe-zoom-blur/thumbnail.png',
-    description: 'motion-inspired series exploring zoom blur as a visual language for speed and transformation.',
+    description: 'motion-inspired series exploring zoom blur as a visual language for speed and transformation.\nspeed, energy, and transformation captured in a single frame.',
     blocks: [
-      {
-        layout: 'text',
-        label: 'motion',
-        text: 'speed, energy, and transformation captured in a single frame.',
-      },
       {
         layout: 'key-problems',
         label: 'key problems',

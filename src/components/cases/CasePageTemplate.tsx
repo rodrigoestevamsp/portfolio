@@ -68,7 +68,7 @@ export default function CasePageTemplate({ project, nextProject }: CasePageTempl
         <div ref={sentinelRef} className={styles.sheetSentinel} />
         <div className={styles.heroContent}>
           <ScrollReveal variant="subtle">
-            <h1 className={styles.title}>{project.title}</h1>
+            <h1 className={styles.title}>{project.headline ?? project.title}</h1>
           </ScrollReveal>
           <ScrollReveal variant="subtle" delay={0.06}>
             <div className={styles.meta}>
